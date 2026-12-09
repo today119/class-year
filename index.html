@@ -12,17 +12,25 @@
 body{margin:0;background:var(--bg) radial-gradient(#f6dcc4 1.2px,transparent 1.3px) 0 0/22px 22px;color:var(--ink);font-family:Pretendard,"Apple SD Gothic Neo",sans-serif;font-size:16px}
 button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
 input,textarea,select{font:inherit;color:inherit}
-.top{position:sticky;top:0;z-index:5;background:rgba(255,248,239,.96);backdrop-filter:blur(6px);padding:12px 16px 0;border-bottom:1px solid var(--line)}
+.top{position:sticky;top:0;z-index:5;background:rgba(255,248,239,.96);backdrop-filter:blur(6px);padding:12px 16px 12px;border-bottom:1px solid var(--line)}
 .tr{display:flex;align-items:center;gap:8px;max-width:1100px;margin:0 auto}
 .logo{font-family:Jua,sans-serif;font-size:23px;color:#d46b22}.logo small{font-family:Pretendard,sans-serif}.logo small{font-weight:600;color:var(--sub);font-size:13px;margin-left:6px}
 .sp{flex:1}
 .ib{padding:7px 10px;border-radius:10px;background:#fff;border:1px solid var(--line);font-size:14px}
 .cloud{font-size:13px;color:var(--sub)}.cloud.off{color:var(--red)}
-.mods{display:flex;gap:6px;max-width:1100px;margin:10px auto 0;overflow-x:auto}
-.mod{font-family:Jua,sans-serif;font-weight:400!important;font-size:16px;padding:8px 14px;border-radius:12px 12px 0 0;font-weight:700;color:var(--sub);white-space:nowrap}
-.mod.on{background:#fff;color:var(--ink);border:1px solid var(--line);border-bottom-color:#fff;margin-bottom:-1px}
-.mod.soon{opacity:.5}
+.mods{display:flex;gap:6px;padding:10px 16px;overflow-x:auto;position:sticky;top:61px;z-index:4;background:rgba(255,248,239,.96);border-bottom:1px solid var(--line)}
+.mod{font-family:Jua,sans-serif;font-weight:400!important;font-size:16px;padding:8px 14px;border-radius:14px;color:var(--sub);white-space:nowrap;background:#fff;border:1.5px solid var(--line);text-align:left}
+.mod.on{background:var(--main);border-color:var(--main);color:#fff;box-shadow:0 3px 0 #d46b22}
+.mod.soon{opacity:.55;font-size:14px}
+.tr{max-width:none!important}
+@media(min-width:820px){
+ .mods{position:fixed;left:0;top:62px;bottom:0;width:228px;flex-direction:column;gap:8px;padding:16px 14px;border-bottom:0;border-right:1.5px solid var(--line);overflow-y:auto;background:rgba(255,246,235,.97)}
+ .mod{font-size:18px;padding:12px 14px;white-space:normal;border-radius:16px}
+ body main{margin:0 0 0 228px;max-width:1100px}
+ .fab{right:28px}
+}
 main{max-width:1100px;margin:0 auto;padding:14px 16px 120px}
+@media(min-width:820px){main{padding:20px 28px 120px}}
 .tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
 .tab{font-family:Jua,sans-serif;font-weight:400;font-size:17px!important;padding:8px 15px;border-radius:999px;background:#fff;border:1px solid var(--line);font-weight:700;font-size:15px}
 .tab.on{background:var(--main);border-color:var(--main);color:#fff}
@@ -101,13 +109,14 @@ textarea.in{min-height:84px;line-height:1.5;resize:vertical}
   <div class="logo">🐣 우리 반 1년 수첩<small id="yc"></small></div><div class="sp"></div>
   <span class="cloud" id="cloud">☁️</span>
   <button class="ib" onclick="openSet()">⚙️ 설정</button></div>
-  <div class="mods" id="mods"></div></div>
+</div>
+<nav class="mods" id="mods"></nav>
 <main id="main"></main>
 <button class="fab" id="fab" onclick="editAct()">＋ 활동 넣기</button>
 <div class="ov" id="ov" onclick="if(event.target===this)closeOv()"><div class="sheet" id="sheet"></div></div>
 <div class="toast" id="toast"></div>
 <script>
-const APPVER='20261209b';
+const APPVER='20261209c';
 const KEY='class_year_v1', NKEY='class_year_names_v1';
 const AREAS=['자율','동아리','진로'];
 const $=s=>document.querySelector(s);
@@ -169,7 +178,7 @@ function stuText(no){const o={자율:[],동아리:[],진로:[]},miss=[];
   return {txt:Object.fromEntries(AREAS.map(k=>[k,o[k].join(' ')])),miss}}
 
 /* ---------- 화면 ---------- */
-const MODS=[['todo','✅ 오늘 할 일'],['cc','🍀 창체 출결·누가기록'],['apps','🧸 내 앱 모음'],['plus','🌱 출석 · 📝 수행평가 · 🎨 수업 자료 (곧 열려요)']];
+const MODS=[['todo','✅ 오늘 할 일'],['cc','🍀 창체 출결·누가기록'],['apps','🧸 내 앱 모음'],['plus','🎨 수업 자료 · 🌱 출석 · 📝 수행평가 (곧 열려요)']];
 const G='https://today119.github.io/';
 const APPS=[
  ['🏫 교실에서',[['⏰','째깍째깍 타이머','교실 전체화면 타이머·떠든 시간 모으기','class-timer/'],['🥁','두구두구 뽑기','한 명·짝·모둠·순서 랜덤 뽑기','random-pick/'],['🍭','모둠 칭찬판','사탕 병 모으기·특급 칭찬','group-praise/'],['✅','오늘의 확인','숙제 안 낸 친구 화면에 띄우기','homework-check/'],['🎲','보드게임 예약소','쉬는 시간 보드게임 공정하게 배정','boardgame-reserve/'],['🎶','리코더 계이름 노래방','MR에 맞춰 계이름이 차오르는 노래방','recorder-karaoke/'],['✨','반짝반짝 나를 발견하는 시간','공개수업 진행 화면','praise-timer/'],['🗣️','우리말 조사 도우미','설문·면담 조사 → 보고서','urimal-research/']]],
