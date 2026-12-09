@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>우리 반 1년 수첩</title>
+<meta name="theme-color" content="#fff8ef">
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&display=swap">
+<style>
+:root{--bg:#fff8ef;--card:#fff;--ink:#2d2a26;--sub:#8a8178;--line:#eee3d6;--main:#e9823a;--main2:#fde9d8;--red:#e5484d;--red2:#ffe3e3;--yel:#f5b400;--yel2:#fff3c4;--grn:#2f9e6b;--jy:#4c7bd9;--jy2:#e4ecfc;--dg:#2f9e6b;--dg2:#ddf4e8;--jr:#9b5de5;--jr2:#efe4fc}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg) radial-gradient(#f6dcc4 1.2px,transparent 1.3px) 0 0/22px 22px;color:var(--ink);font-family:Pretendard,"Apple SD Gothic Neo",sans-serif;font-size:16px}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+input,textarea,select{font:inherit;color:inherit}
+.top{position:sticky;top:0;z-index:5;background:rgba(255,248,239,.96);backdrop-filter:blur(6px);padding:12px 16px 0;border-bottom:1px solid var(--line)}
+.tr{display:flex;align-items:center;gap:8px;max-width:1100px;margin:0 auto}
+.logo{font-family:Jua,sans-serif;font-size:23px;color:#d46b22}.logo small{font-family:Pretendard,sans-serif}.logo small{font-weight:600;color:var(--sub);font-size:13px;margin-left:6px}
+.sp{flex:1}
+.ib{padding:7px 10px;border-radius:10px;background:#fff;border:1px solid var(--line);font-size:14px}
+.cloud{font-size:13px;color:var(--sub)}.cloud.off{color:var(--red)}
+.mods{display:flex;gap:6px;max-width:1100px;margin:10px auto 0;overflow-x:auto}
+.mod{font-family:Jua,sans-serif;font-weight:400!important;font-size:16px;padding:8px 14px;border-radius:12px 12px 0 0;font-weight:700;color:var(--sub);white-space:nowrap}
+.mod.on{background:#fff;color:var(--ink);border:1px solid var(--line);border-bottom-color:#fff;margin-bottom:-1px}
+.mod.soon{opacity:.5}
+main{max-width:1100px;margin:0 auto;padding:14px 16px 120px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.tab{font-family:Jua,sans-serif;font-weight:400;font-size:17px!important;padding:8px 15px;border-radius:999px;background:#fff;border:1px solid var(--line);font-weight:700;font-size:15px}
+.tab.on{background:var(--main);border-color:var(--main);color:#fff}
+.tab .b{display:inline-block;min-width:20px;padding:0 6px;border-radius:9px;background:var(--red);color:#fff;font-size:12px;margin-left:4px}
+.card{background:var(--card);border:1.5px solid var(--line);border-radius:20px;box-shadow:0 3px 0 #f3e2cf;padding:14px 16px;margin-bottom:10px}
+.row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.dt{font-family:Jua,sans-serif;font-size:19px;min-width:52px;color:#d46b22}.em{font-size:24px;line-height:1}
+.ar{font-size:12px;font-weight:800;padding:3px 9px;border-radius:999px;white-space:nowrap}
+.ar.자율{background:var(--jy2);color:var(--jy)}.ar.동아리{background:var(--dg2);color:var(--dg)}.ar.진로{background:var(--jr2);color:var(--jr)}
+.nm{font-weight:700;font-size:16px}
+.sen{color:#5b554e;font-size:14px;line-height:1.55;margin-top:6px}
+.sen.empty{color:var(--red);font-weight:600}
+.chips{display:flex;gap:5px;flex-wrap:wrap;margin-top:8px}
+.chip{font-size:13px;font-weight:700;padding:3px 9px;border-radius:999px;background:var(--red2);color:var(--red)}
+.chip.lt{background:var(--yel2);color:#9a6b00}
+.chip.ok{background:#eef7f1;color:var(--grn)}
+.mut{color:var(--sub);font-size:14px}
+.big{font-family:Jua,sans-serif;font-weight:400!important;font-size:20px!important;display:block;width:100%;padding:14px;border-radius:14px;background:var(--main);color:#fff;font-weight:800;font-size:17px;text-align:center}
+.fab{font-family:Jua,sans-serif;font-weight:400!important;font-size:19px!important;position:fixed;right:20px;bottom:24px;z-index:6;padding:15px 22px;border-radius:999px;background:var(--main);color:#fff;font-weight:800;font-size:17px;box-shadow:0 6px 18px rgba(233,130,58,.35)}
+.gbtn{padding:8px 12px;border-radius:10px;background:var(--main2);color:#b85a14;font-weight:700;font-size:14px}
+.gbtn.gray{background:#f2eee9;color:#5b554e}
+table{border-collapse:collapse;width:100%;background:#fff;border-radius:14px;overflow:hidden}
+th,td{border-bottom:1px solid var(--line);padding:9px 10px;text-align:left;vertical-align:top;font-size:15px}
+th{background:#fbf3ea;font-size:13px;color:#7a6d60}
+tr.has td{background:#fff6f6}
+.ov{position:fixed;inset:0;background:rgba(40,30,20,.35);z-index:20;display:none;align-items:flex-end;justify-content:center}
+.ov.on{display:flex}
+.sheet{background:#fff;width:100%;max-width:760px;max-height:92vh;overflow:auto;border-radius:20px 20px 0 0;padding:18px 18px 28px}
+@media(min-width:800px){.ov{align-items:center}.sheet{border-radius:20px}}
+.sh{display:flex;align-items:center;margin-bottom:12px}.sh h3{margin:0;font-family:Jua,sans-serif;font-weight:400;font-size:22px}
+label.f{display:block;font-weight:700;font-size:14px;color:#6b6157;margin:12px 0 6px}
+.in{width:100%;padding:11px 12px;border:1.5px solid var(--line);border-radius:12px;background:#fffdfa}
+textarea.in{min-height:84px;line-height:1.5;resize:vertical}
+.seg{display:flex;gap:6px}.seg button{flex:1;padding:10px;border-radius:12px;border:1.5px solid var(--line);font-weight:800}
+.seg button.on.자율{background:var(--jy2);border-color:var(--jy);color:var(--jy)}.seg button.on.동아리{background:var(--dg2);border-color:var(--dg);color:var(--dg)}.seg button.on.진로{background:var(--jr2);border-color:var(--jr);color:var(--jr)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:6px}
+.st{padding:8px 6px;border-radius:14px;border:1.5px solid var(--line);background:#fff;font-size:14px;font-weight:700;text-align:center;line-height:1.25}
+.st small{display:block;font-size:11px;font-weight:600;color:var(--sub)}
+.st.a{background:var(--red);border-color:var(--red);color:#fff}.st.a small{color:#ffe0e0}
+.st.l{background:var(--yel2);border-color:var(--yel);color:#7a5500}
+.legend{font-size:13px;color:var(--sub);margin:4px 0 8px}
+.stu h4{margin:0;font-family:Jua,sans-serif;font-weight:400;font-size:20px}.av{font-size:26px}
+.ta{margin-top:10px;border-top:1px dashed var(--line);padding-top:10px}
+.ta .h{display:flex;align-items:center;gap:8px;margin-bottom:4px}
+.ta .cnt{font-size:12px;color:var(--sub)}.ta .cnt.over{color:var(--red);font-weight:800}
+.ta p{margin:0;font-size:14.5px;line-height:1.6;color:#3d3833;white-space:pre-wrap}
+.toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:#2d2a26;color:#fff;padding:11px 18px;border-radius:12px;z-index:40;font-size:15px;opacity:0;transition:.25s;pointer-events:none}
+.toast.on{opacity:1}
+.danger{color:var(--red);font-weight:700}
+.sum{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.sum div{background:#fff;border:1px solid var(--line);border-radius:12px;padding:8px 12px;font-size:14px}.sum b{font-size:18px;margin-left:4px}
+.flt{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.flt button{padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:#fff;font-size:14px;font-weight:700}
+.flt button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.apps{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.app{display:flex;flex-direction:column;align-items:center;text-align:center;gap:4px;background:#fff;border:1.5px solid var(--line);border-radius:20px;padding:14px 10px;text-decoration:none;color:var(--ink);box-shadow:0 3px 0 #f3e2cf;transition:transform .12s}
+.app:active{transform:translateY(2px);box-shadow:0 1px 0 #f3e2cf}
+.app .ae{font-size:38px}.app b{font-family:Jua,sans-serif;font-weight:400;font-size:17px}.app small{font-size:12.5px;color:var(--sub);line-height:1.35}
+@media print{.top,.fab,.tabs,.flt,.gbtn{display:none!important}body{background:#fff}.card{break-inside:avoid}}
+</style></head><body>
+<div class="top"><div class="tr">
+  <div class="logo">🐣 우리 반 1년 수첩<small id="yc"></small></div><div class="sp"></div>
+  <span class="cloud" id="cloud">☁️</span>
+  <button class="ib" onclick="openSet()">⚙️ 설정</button></div>
+  <div class="mods" id="mods"></div></div>
+<main id="main"></main>
+<button class="fab" id="fab" onclick="editAct()">＋ 활동 넣기</button>
+<div class="ov" id="ov" onclick="if(event.target===this)closeOv()"><div class="sheet" id="sheet"></div></div>
+<div class="toast" id="toast"></div>
+<script>
+const APPVER='20261209a';
+const KEY='class_year_v1', NKEY='class_year_names_v1';
+const AREAS=['자율','동아리','진로'];
+const $=s=>document.querySelector(s);
+const H=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const uid=()=>Math.random().toString(36).slice(2,9);
+let S, N; // S: 온라인 저장되는 것(이름 없음), N: 이 기기에만 저장되는 이름
+try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+try{N=JSON.parse(localStorage.getItem(NKEY))}catch(e){}
+if(!S)S={years:{},cur:''};
+if(!N)N={};
+let mod='cc', tab='act', fArea='all', fStu='all';
+function Y(){return S.years[S.cur]}
+function names(){const y=Y();if(!y)return[];const nm=N[S.cur]||[];return Array.from({length:y.n||0},(_,i)=>nm[i]||'')}
+function sname(no){const n=names()[no-1];return n?`${no}번 ${n}`:`${no}번`}
+function short(no){const n=names()[no-1]||'';const m=n.match(/\(([^)]+)\)\s*$/);return `${no}번 ${m?m[1]:n}`.trim()}
+const EMO=[[/생존수영|수영/,'🏊'],[/영화/,'🎬'],[/소방|화재|대피/,'🚒'],[/심폐|응급/,'🚑'],[/안전/,'🦺'],[/마을탐방|탐방/,'🏘️'],[/학예회|발표회|공연(?!교육)/,'🎭'],[/선거|회장/,'🗳️'],[/한옥|무드등|건축/,'🏮'],[/학교폭력|사이버/,'🛡️'],[/생명/,'💗'],[/어울림|친구/,'🤝'],[/양성평등/,'⚖️'],[/지명|역사|인물|사건/,'📜'],[/갯골|갯벌|자연|환경/,'🌿'],[/국악|음악|밴드/,'🎵'],[/장애/,'🫶'],[/학급자치|자치|회의/,'🗣️'],[/특색/,'🌈'],[/개학/,'🎒'],[/진로|잘하는|좋아하는|자기/,'🌟'],[/미술|그리기|만들기/,'🎨'],[/독서|책/,'📚'],[/체육|운동|줄넘기/,'⚽'],[/과학|실험/,'🔬'],[/요리/,'🍳'],[/봉사/,'🧹']];
+function emo(a){const t=(a.name||'')+' '+(a.sen||'');for(const[r,e]of EMO)if(r.test(t))return e;return {자율:'🍀',동아리:'🎈',진로:'🌟'}[a.area]||'📝'}
+const ANI=['🐰','🐻','🐱','🐶','🐼','🦊','🐨','🐯','🐹','🐸','🐧','🦁','🐮','🐷','🐵','🐤','🦄','🐙','🐳','🦔','🐢','🦋','🐞','🐿️','🦉','🐬','🐝','🦒','🐣','🦦','🐑','🐺','🦩','🐠','🦕'];
+const ani=no=>ANI[(no-1)%ANI.length];
+function md(d){if(!d)return'';const[,m,dd]=d.split('-');return `${+m}/${+dd}`}
+function acts(){const y=Y();return y?[...y.acts].sort((a,b)=>(a.date||'').localeCompare(b.date||'')||a.o-b.o):[]}
+function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),1900)}
+
+/* ---------- 저장 ---------- */
+function saveN(){try{localStorage.setItem(NKEY,JSON.stringify(N))}catch(e){}}
+function save(){const d=dataStr();if(d!==S.lastD){S.lastD=d;S.at=Date.now();queuePush()}try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+const DB='https://matchmaker-28187-default-rtdb.asia-southeast1.firebasedatabase.app/changche/';
+const dataStr=()=>JSON.stringify({years:S.years,cur:S.cur});
+const newCode=()=>{const c='abcdefghjkmnpqrstuvwxyz23456789';let r='';crypto.getRandomValues(new Uint8Array(12)).forEach(v=>r+=c[v%c.length]);return r};
+const shareURL=()=>location.origin+location.pathname+'#f='+S.code;
+let pushT=null,pulling=false,initAt=0;
+function setCloud(st){const b=$('#cloud');b.textContent={ok:'☁️ 저장됨',busy:'☁️ 저장 중…',off:'☁️⚠️ 인터넷 확인'}[st]||'☁️';b.className='cloud '+st}
+function queuePush(){if(!S.code)return;clearTimeout(pushT);setCloud('busy');pushT=setTimeout(push,700)}
+async function push(){try{const r=await fetch(DB+S.code+'.json',{method:'PUT',body:JSON.stringify({at:S.at,d:S.lastD})});if(!r.ok)throw 0;setCloud('ok')}catch(e){setCloud('off')}}
+async function pull(force){if(!S.code||pulling)return;pulling=true;
+  try{const r=await fetch(DB+S.code+'.json?x='+Date.now());if(!r.ok)throw 0;const j=await r.json();
+    if(force===true&&(S.at||0)>initAt)force=false;
+    if(j&&j.d&&(force||j.at>(S.at||0))){const d=JSON.parse(j.d);S.years=d.years||{};if(!S.years[S.cur])S.cur=d.cur||Object.keys(S.years).sort().pop()||'';S.lastD=j.d;S.at=j.at;
+      try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}if(!$('#ov').classList.contains('on'))render();setCloud('ok');return 'got'}
+    else if(!j||!j.d||j.at<(S.at||0)){if(S.lastD)await push();return 'pushed'}
+    setCloud('ok')}catch(e){setCloud('off')}finally{pulling=false}}
+function initSync(){
+  const h=location.hash, m=h.match(/f=([a-z0-9]{10,16})/), nm=h.match(/[#&]n=([^&]+)/);
+  let force=false;
+  if(m&&m[1]!==S.code){S.code=m[1];force=true}
+  if(!S.code)S.code=newCode();
+  if(nm){try{const o=JSON.parse(decodeURIComponent(escape(atob(nm[1].replace(/-/g,'+').replace(/_/g,'/')))));for(const k in o)N[k]=o[k];saveN();setTimeout(()=>toast('📋 명단을 이 기기에 넣었어요'),600)}catch(e){}}
+  history.replaceState(null,'',shareURL());initAt=S.at||0;
+  try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}
+  pull(force).then(r=>{if(force&&r==='got')toast('☁️ 내 수첩을 불러왔어요!')});
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden){pull();checkVer(true)}});
+  setInterval(()=>{if(!document.hidden)pull()},30000);
+}
+
+/* ---------- 계산 ---------- */
+function stat(a,no){return (a.abs||[]).includes(no)?'a':(a.late||[]).includes(no)?'l':''}
+function stuText(no){const o={자율:[],동아리:[],진로:[]},miss=[];
+  for(const a of acts()){if(stat(a,no)==='a'){miss.push(a);continue}if(a.sen&&o[a.area])o[a.area].push(a.sen.trim())}
+  return {txt:Object.fromEntries(AREAS.map(k=>[k,o[k].join(' ')])),miss}}
+
+/* ---------- 화면 ---------- */
+const MODS=[['cc','🍀 창체 출결·누가기록'],['apps','🧸 내 앱 모음'],['plus','🌱 출석 · 📝 수행평가 · 🎨 수업 자료 (곧 열려요)']];
+const G='https://today119.github.io/';
+const APPS=[
+ ['🏫 교실에서',[['⏰','째깍째깍 타이머','교실 전체화면 타이머·떠든 시간 모으기','class-timer/'],['🥁','두구두구 뽑기','한 명·짝·모둠·순서 랜덤 뽑기','random-pick/'],['🍭','모둠 칭찬판','사탕 병 모으기·특급 칭찬','group-praise/'],['✅','오늘의 확인','숙제 안 낸 친구 화면에 띄우기','homework-check/'],['🎲','보드게임 예약소','쉬는 시간 보드게임 공정하게 배정','boardgame-reserve/'],['🎶','리코더 계이름 노래방','MR에 맞춰 계이름이 차오르는 노래방','recorder-karaoke/'],['✨','반짝반짝 나를 발견하는 시간','공개수업 진행 화면','praise-timer/'],['🗣️','우리말 조사 도우미','설문·면담 조사 → 보고서','urimal-research/']]],
+ ['📋 학교 행사·업무',[['🎭','꿈끼 발표회 정리표','학예회 순서·시간·음원','kkumkki/'],['🚌','버스 자리표','체험학습 버스 좌석표 인쇄','bus-seat/'],['🖼️','액자 사진 틀','액자 창에 맞춰 사진 인쇄','photo-frame/']]],
+ ['🏠 우리 집',[['🧲','루틴판 만들기','연아·연우 자석 루틴판 인쇄','routine-board/'],['📝','오늘 꼭! 할 일','손글씨 할 일 메모장','today-todo/',1],['📒','학원 보강 수첩','결강·보강 날짜 기록','academy-makeup/',1],['🏥','보험 청구 수첩','병원 기록·실손 청구','ins-claim/',1],['💊','약 먹는 시간','약 체크리스트','med-time/'],['🛒','다이소 장보기','아이들 주문 물건 체크','daiso-list/'],['📺','우리튜브','부모가 고른 채널만 보는 유튜브','kid-tv/#f=g309o87qnci6'],['🐘','동물 친구 수학 놀이터','연우·연아 수학 놀이','math-play/']]],
+ ['✈️ 여행',[['🦘','호주 가족 여행','일정·장소·준비물','family-trip/#f=xe6wy75j8zgd'],['🏝️','푸꾸옥 가족 여행','지난 여행 기록','family-trip/#f=8bxc2cmbmf83']]]];
+function appsHTML(){return `<p class="mut" style="margin:2px 4px 12px">누르면 새 창으로 열려요. 🔒 표시는 내 기록이 들어 있는 앱이라, 원래 쓰던 홈 화면 아이콘으로 여는 게 안전해요.</p>`+APPS.map(([t,L])=>`<h3 style="font-family:Jua,sans-serif;font-weight:400;font-size:20px;margin:16px 4px 8px">${t}</h3><div class="apps">${L.map(([e,n,d,u,lock])=>`<a class="app" href="${G+u}" target="_blank" rel="noopener"><span class="ae">${e}</span><b>${n}${lock?' 🔒':''}</b><small>${d}</small></a>`).join('')}</div>`).join('')}
+function render(){
+  $('#yc').textContent=Y()?`${S.cur}학년도 ${Y().cls||''}`:'';
+  $('#mods').innerHTML=MODS.map(([k,t])=>`<button class="mod ${mod===k?'on':''} ${k==='plus'?'soon':''}" onclick="${k==='plus'?"toast('행사·성적 등 다음 탭은 차례로 붙일게요')":`mod='${k}';render()`}">${t}</button>`).join('');
+  const m=$('#main');
+  if(mod==='apps'){$('#fab').style.display='none';m.innerHTML=appsHTML();return}
+  if(!Y()){$('#fab').style.display='none';m.innerHTML=setupHTML();return}
+  $('#fab').style.display=tab==='act'?'':'none';
+  const A=acts(), absN=A.reduce((s,a)=>s+(a.abs||[]).length,0);
+  let h=`<div class="tabs">${[['act','📋 활동 기록'],['abs','🔴 결석 모아보기'],['stu','👧 아이별 문장'],['ros','🧑‍🤝‍🧑 명단']].map(([k,t])=>`<button class="tab ${tab===k?'on':''}" onclick="tab='${k}';render()">${t}${k==='abs'&&absN?`<span class="b">${absN}</span>`:''}</button>`).join('')}</div>`;
+  if(tab==='act')h+=actHTML(A);else if(tab==='abs')h+=absHTML(A);else if(tab==='stu')h+=stuHTML();else h+=rosHTML();
+  m.innerHTML=h;
+}
+function setupHTML(){return `<div class="card"><h3 style="margin-top:0">처음 시작하기</h3>
+  <p class="mut">학년도와 반을 정하고 아이 명단을 붙여 넣어요. 이름은 이 기기에만 저장돼요.</p>
+  <label class="f">학년도</label><input class="in" id="ny" value="${new Date().getMonth()<1?new Date().getFullYear()-1:new Date().getFullYear()}" inputmode="numeric">
+  <label class="f">반 (예: 4-6)</label><input class="in" id="nc" placeholder="4-6">
+  <label class="f">명단 (한 줄에 한 명, 번호 순서대로)</label><textarea class="in" id="nr" style="min-height:160px" placeholder="강다민&#10;강송완&#10;김민서"></textarea>
+  <div style="height:12px"></div><button class="big" onclick="newYear()">시작하기</button></div>`}
+function parseRoster(t){return t.split(/\n/).map(s=>s.replace(/^\s*\d+\s*[.)번\t ]\s*/,'').trim()).filter(Boolean)}
+function newYear(){const y=($('#ny').value||'').trim(),c=($('#nc').value||'').trim(),r=parseRoster($('#nr').value||'');
+  if(!/^\d{4}$/.test(y))return toast('학년도를 숫자 4자리로 써 주세요');if(!r.length)return toast('명단을 붙여 넣어 주세요');
+  if(S.years[y]&&!confirm(`${y}학년도가 이미 있어요. 새로 덮어쓸까요?`))return;
+  S.years[y]={cls:c,n:r.length,acts:[]};S.cur=y;N[y]=r;saveN();save();closeOv();tab='ros';render();toast(`${y}학년도 시작! 명단 ${r.length}명`)}
+
+function actHTML(A){
+  if(!A.length)return `<div class="card mut">아직 활동이 없어요. 오른쪽 아래 「＋ 활동 넣기」를 눌러요.</div>`;
+  const cnt=Object.fromEntries(AREAS.map(a=>[a,A.filter(x=>x.area===a).length]));
+  let h=`<div class="flt">${[['all',`전체 ${A.length}`],...AREAS.map(a=>[a,`${a} ${cnt[a]}`])].map(([k,t])=>`<button class="${fArea===k?'on':''}" onclick="fArea='${k}';render()">${t}</button>`).join('')}</div>`;
+  for(const a of A.filter(x=>fArea==='all'||x.area===fArea)){
+    const ab=(a.abs||[]).map(n=>`<span class="chip">결석 ${H(short(n))}</span>`).join('')+(a.late||[]).map(n=>`<span class="chip lt">조퇴·지각 ${H(short(n))}</span>`).join('');
+    h+=`<div class="card" onclick="editAct('${a.id}')" style="cursor:pointer"><div class="row"><span class="em">${emo(a)}</span><span class="dt">${md(a.date)}</span><span class="ar ${a.area}">${{자율:'🍀',동아리:'🎈',진로:'🌟'}[a.area]} ${a.area}</span><span class="nm">${H(a.name||'')}</span></div>
+    <div class="sen ${a.sen?'':'empty'}">${a.sen?H(a.sen):'⚠️ 나이스 문장이 비어 있어요'}</div>${ab?`<div class="chips">${ab}</div>`:'<div class="chips"><span class="chip ok">🎉 모두 참여</span></div>'}</div>`}
+  return h}
+function absHTML(A){const L=A.filter(a=>(a.abs||[]).length||(a.late||[]).length);
+  const kids=new Set(A.flatMap(a=>a.abs||[]));
+  let h=`<div class="sum"><div>😷 결석<b>${A.reduce((s,a)=>s+(a.abs||[]).length,0)}건</b></div><div>🧒 결석한 아이<b>${kids.size}명</b></div><div>📋 활동<b>${A.length}개</b></div></div>`;
+  if(!L.length)return h+`<div class="card mut">🎉 결석한 아이가 없어요!</div>`;
+  h+=`<div class="card" style="padding:0;overflow:auto"><table><tr><th>날짜</th><th>영역</th><th>수업</th><th>결석한 아이</th></tr>`;
+  for(const a of L)h+=`<tr class="has" onclick="editAct('${a.id}')" style="cursor:pointer"><td><b>${md(a.date)}</b></td><td><span class="ar ${a.area}">${a.area}</span></td><td>${emo(a)} ${H(a.name||a.sen.slice(0,20))}</td><td><div class="chips" style="margin:0">${(a.abs||[]).map(n=>`<span class="chip">${ani(n)} ${H(short(n))}</span>`).join('')}${(a.late||[]).map(n=>`<span class="chip lt">조퇴 ${H(short(n))}</span>`).join('')}</div></td></tr>`;
+  h+=`</table></div><h3 style="margin:18px 4px 8px;font-size:17px">아이별로 보기</h3><div class="card" style="padding:0;overflow:auto"><table><tr><th>아이</th><th>빠진 수업 (이날 문장은 기록에서 빠져요)</th></tr>`;
+  for(const no of [...kids].sort((a,b)=>a-b)){const ms=A.filter(a=>(a.abs||[]).includes(no));h+=`<tr><td style="white-space:nowrap"><b>${ani(no)} ${H(sname(no))}</b></td><td>${ms.map(a=>`${emo(a)} <b>${md(a.date)}</b> ${H(a.name||'')}`).join('<br>')}</td></tr>`}
+  return h+`</table></div>`}
+function stuHTML(){const nm=names();
+  let h=`<div class="flt"><button class="gbtn" onclick="dlCSV()">⬇️ 엑셀(CSV)로 내려받기</button><button class="gbtn gray" onclick="print()">🖨️ 인쇄</button>
+    <select class="ib" onchange="fStu=this.value;render()"><option value="all">아이 전체 보기</option>${nm.map((n,i)=>`<option value="${i+1}" ${fStu==String(i+1)?'selected':''}>${H(sname(i+1))}</option>`).join('')}</select></div>`;
+  for(let no=1;no<=nm.length;no++){if(fStu!=='all'&&+fStu!==no)continue;const {txt,miss}=stuText(no);
+    h+=`<div class="card stu"><div class="row"><span class="av">${ani(no)}</span><h4>${H(sname(no))}</h4>${miss.length?`<span class="chip">결석 ${miss.length}</span>`:''}</div>
+    ${miss.length?`<div class="chips">${miss.map(a=>`<span class="chip">😷 ${md(a.date)} ${H(a.name||'')}</span>`).join('')}</div>`:''}
+    ${AREAS.map(k=>txt[k]?`<div class="ta"><div class="h"><span class="ar ${k}">${{자율:'🍀',동아리:'🎈',진로:'🌟'}[k]} ${k}</span><span class="cnt ${txt[k].length>500?'over':''}">${txt[k].length}자</span><div class="sp"></div><button class="gbtn" onclick="cp(${no},'${k}')">📋 복사</button></div><p>${H(txt[k])}</p></div>`:'').join('')}</div>`}
+  return h}
+function rosHTML(){const nm=names();return `<div class="card"><div class="row"><h3 style="margin:0">${S.cur}학년도 ${H(Y().cls||'')} · ${nm.length}명</h3><div class="sp"></div><button class="gbtn" onclick="editRoster()">✏️ 명단 고치기</button></div>
+  <p class="mut">이름은 이 기기에만 저장돼요. 온라인에는 번호만 올라가요. 다른 기기에서는 명단만 한 번 붙여 넣으면 돼요.</p>
+  <div class="grid">${nm.map((n,i)=>`<div class="st">${ani(i+1)} ${i+1}번<small>${H(n)||'(이름 없음)'}</small></div>`).join('')}</div></div>`}
+
+/* ---------- 활동 넣기·고치기 ---------- */
+let ed=null;
+function editAct(id){const y=Y();if(!y)return;const a=id?y.acts.find(x=>x.id===id):null;
+  ed=a?JSON.parse(JSON.stringify(a)):{id:uid(),o:Date.now(),date:new Date(Date.now()+9*36e5).toISOString().slice(0,10),area:'자율',name:'',sen:'',abs:[],late:[]};
+  ed._new=!a;drawEd();$('#ov').classList.add('on')}
+function drawEd(){const nm=names();
+  $('#sheet').innerHTML=`<div class="sh"><h3>${ed._new?'＋ 활동 넣기':'✏️ 활동 고치기'}</h3><div class="sp"></div><button class="ib" onclick="closeOv()">닫기</button></div>
+  <label class="f">날짜</label><input class="in" type="date" value="${ed.date}" onchange="ed.date=this.value">
+  <label class="f">영역</label><div class="seg">${AREAS.map(a=>`<button class="${a} ${ed.area===a?'on':''}" onclick="ed.area='${a}';drawEd()">${a}</button>`).join('')}</div>
+  <label class="f">활동 이름 (짧게)</label><input class="in" value="${H(ed.name)}" placeholder="예) 학교폭력예방교육" oninput="ed.name=this.value">
+  <label class="f">나이스에 들어갈 문장 (~함)</label><textarea class="in" placeholder="예) 학교폭력 예방교육에 참여하여 친구를 존중하는 말과 행동을 익힘." oninput="ed.sen=this.value">${H(ed.sen)}</textarea>
+  <label class="f">출결 — 아이를 누르면 <span style="color:var(--red)">결석</span> → <span style="color:#9a6b00">조퇴·지각</span> → 참여 순서로 바뀌어요</label>
+  <div class="legend">결석: 그날 문장이 그 아이 기록에서 빠져요 · 조퇴·지각: 노란색 표시만, 문장은 들어가요</div>
+  <div class="grid" id="eg">${nm.map((n,i)=>{const no=i+1,s=stat(ed,no);return `<button class="st ${s}" onclick="tg(${no})">${s==='a'?'😷':s==='l'?'🕐':ani(no)} ${no}번${s==='a'?' 결석':s==='l'?' 조퇴':''}<small>${H(n)}</small></button>`}).join('')}</div>
+  <div style="height:16px"></div><button class="big" onclick="saveAct()">저장하기</button>
+  ${ed._new?'':`<div style="text-align:center;margin-top:14px"><button class="danger" onclick="delAct()">이 활동 지우기</button></div>`}`}
+function tg(no){const s=stat(ed,no);ed.abs=ed.abs.filter(x=>x!==no);ed.late=ed.late.filter(x=>x!==no);
+  if(s==='')ed.abs.push(no);else if(s==='a')ed.late.push(no);drawEd()}
+function saveAct(){if(!ed.date)return toast('날짜를 넣어 주세요');if(!ed.name&&!ed.sen)return toast('활동 이름이나 문장을 넣어 주세요');
+  const y=Y(),a={...ed};delete a._new;a.abs.sort((x,z)=>x-z);a.late.sort((x,z)=>x-z);a.name=a.name.trim();a.sen=a.sen.trim();
+  const i=y.acts.findIndex(x=>x.id===a.id);if(i>=0)y.acts[i]=a;else y.acts.push(a);save();closeOv();render();toast(a.abs.length?`저장! 결석 ${a.abs.length}명은 문장에서 빠져요`:'저장했어요')}
+function delAct(){if(!confirm('이 활동을 지울까요?'))return;const y=Y();y.acts=y.acts.filter(x=>x.id!==ed.id);save();closeOv();render();toast('지웠어요')}
+function closeOv(){$('#ov').classList.remove('on')}
+
+/* ---------- 복사·내려받기 ---------- */
+async function cp(no,k){const t=stuText(no).txt[k];try{await navigator.clipboard.writeText(t)}catch(e){const x=document.createElement('textarea');x.value=t;document.body.appendChild(x);x.select();document.execCommand('copy');x.remove()}toast(`${short(no)} ${k} 문장을 복사했어요`)}
+function dlCSV(){const q=s=>'"'+String(s??'').replace(/"/g,'""')+'"';const A=acts();
+  let r=[['번호','이름','결석한 수업',...AREAS.flatMap(a=>[a+' 문장',a+' 글자 수'])].map(q).join(',')];
+  names().forEach((n,i)=>{const no=i+1,{txt,miss}=stuText(no);r.push([no,n,miss.map(a=>md(a.date)+' '+(a.name||'')).join(', '),...AREAS.flatMap(a=>[txt[a],txt[a].length])].map(q).join(','))});
+  r.push('');r.push(['날짜','영역','활동','문장','결석','조퇴·지각'].map(q).join(','));
+  for(const a of A)r.push([md(a.date),a.area,a.name,a.sen,(a.abs||[]).map(short).join(', '),(a.late||[]).map(short).join(', ')].map(q).join(','));
+  const b=new Blob(['﻿'+r.join('\r\n')],{type:'text/csv;charset=utf-8'}),u=URL.createObjectURL(b),l=document.createElement('a');l.href=u;l.download=`창체_${S.cur}_${(Y().cls||'').replace(/[^\w가-힣-]/g,'')}.csv`;l.click();setTimeout(()=>URL.revokeObjectURL(u),3000)}
+
+/* ---------- 설정 ---------- */
+function openSet(){const ys=Object.keys(S.years).sort();
+  $('#sheet').innerHTML=`<div class="sh"><h3>⚙️ 설정</h3><div class="sp"></div><button class="ib" onclick="closeOv()">닫기</button></div>
+  <label class="f">내 수첩 링크 (이 링크면 어느 기기에서나 같은 기록)</label>
+  <div class="row"><input class="in" style="flex:1" readonly value="${H(shareURL())}"><button class="gbtn" onclick="navigator.clipboard.writeText(shareURL()).then(()=>toast('링크를 복사했어요'))">복사</button></div>
+  <p class="mut">휴대폰은 이 링크를 홈 화면에 추가하면 앱처럼 쓸 수 있어요.</p>
+  ${ys.length?`<label class="f">학년도</label><div class="flt">${ys.map(y=>`<button class="${S.cur===y?'on':''}" onclick="S.cur='${y}';save();closeOv();render()">${y} ${H(S.years[y].cls||'')}</button>`).join('')}</div>`:''}
+  <label class="f">새 학년도 시작 (지난해 기록은 그대로 남아요)</label>${setupHTML().replace('<div class="card"><h3 style="margin-top:0">처음 시작하기</h3>','<div>')}
+  <label class="f">백업</label><div class="row"><button class="gbtn gray" onclick="bk()">💾 백업 파일 받기</button><label class="gbtn gray">📂 백업 불러오기<input type="file" accept=".json" hidden onchange="rs(this.files[0])"></label><button class="gbtn gray" onclick="location.reload()">🔄 새로고침</button></div>
+  <p class="mut" style="margin-top:14px">버전 ${APPVER}</p>`;
+  $('#ov').classList.add('on')}
+function editRoster(){$('#sheet').innerHTML=`<div class="sh"><h3>✏️ 명단 고치기</h3><div class="sp"></div><button class="ib" onclick="closeOv()">닫기</button></div>
+  <p class="mut">한 줄에 한 명, 번호 순서대로. 중간에 전학 온 아이는 맨 아래에 붙여요(번호가 바뀌면 결석 기록이 다른 아이로 옮겨 가요).</p>
+  <textarea class="in" id="er" style="min-height:300px">${H(names().join('\n'))}</textarea><div style="height:12px"></div>
+  <button class="big" onclick="const r=parseRoster($('#er').value);if(!r.length)return toast('명단이 비었어요');N[S.cur]=r;Y().n=r.length;saveN();save();closeOv();render();toast('명단을 고쳤어요')">저장하기</button>`;
+  $('#ov').classList.add('on')}
+function bk(){const b=new Blob([JSON.stringify({S:{years:S.years,cur:S.cur},N},null,1)],{type:'application/json'}),u=URL.createObjectURL(b),l=document.createElement('a');l.href=u;l.download=`우리반수첩_백업_${new Date().toISOString().slice(0,10)}.json`;l.click()}
+function rs(f){if(!f)return;f.text().then(t=>{const o=JSON.parse(t);if(!o.S||!confirm('백업으로 덮어쓸까요?'))return;S.years=o.S.years;S.cur=o.S.cur;Object.assign(N,o.N||{});saveN();save();closeOv();render();toast('백업을 불러왔어요')}).catch(()=>toast('백업 파일이 아니에요'))}
+
+/* ---------- 자동 업데이트 ---------- */
+let verBusy=false;
+async function checkVer(auto){if(verBusy)return;verBusy=true;try{const r=await fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'});const t=await r.text();const m=t.match(/const APPVER='([^']+)'/);
+  if(m&&m[1]!==APPVER){if(auto&&($('#ov').classList.contains('on')||document.activeElement?.tagName==='INPUT'||document.activeElement?.tagName==='TEXTAREA'))return;location.reload()}}catch(e){}finally{verBusy=false}}
+setInterval(()=>checkVer(true),300000);
+window.addEventListener('error',e=>toast('⚠️ 오류: '+e.message));
+
+initSync();render();
+</script></body></html>
