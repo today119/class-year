@@ -116,7 +116,7 @@ textarea.in{min-height:84px;line-height:1.5;resize:vertical}
 <div class="ov" id="ov" onclick="if(event.target===this)closeOv()"><div class="sheet" id="sheet"></div></div>
 <div class="toast" id="toast"></div>
 <script>
-const APPVER='20261209c';
+const APPVER='20261209d';
 const KEY='class_year_v1', NKEY='class_year_names_v1';
 const AREAS=['자율','동아리','진로'];
 const $=s=>document.querySelector(s);
@@ -196,10 +196,14 @@ function render(){
   $('#fab').style.display=tab==='act'?'':'none';
   const A=acts(), absN=A.reduce((s,a)=>s+(a.abs||[]).length,0);
   let h=`<div class="tabs">${[['act','📋 활동 기록'],['abs','🔴 결석 모아보기'],['stu','👧 아이별 문장'],['ros','🧑‍🤝‍🧑 명단']].map(([k,t])=>`<button class="tab ${tab===k?'on':''}" onclick="tab='${k}';render()">${t}${k==='abs'&&absN?`<span class="b">${absN}</span>`:''}</button>`).join('')}</div>`;
+  if(!(N[S.cur]||[]).length)h+=`<div class="card" style="background:#fff3c4;border-color:#f5b400">📋 이 기기에는 아이 이름이 아직 없어요. <button class="gbtn" onclick="editRoster()">명단 붙여 넣기</button> 또는 처음 받은 긴 링크로 한 번 열어 주세요.</div>`;
   if(tab==='act')h+=actHTML(A);else if(tab==='abs')h+=absHTML(A);else if(tab==='stu')h+=stuHTML();else h+=rosHTML();
   m.innerHTML=h;
 }
-function setupHTML(){return `<div class="card"><h3 style="margin-top:0">처음 시작하기</h3>
+function joinLink(){const v=($('#jl').value||'').trim(),m=v.match(/f=([a-z0-9]{10,16})/);if(!m)return toast('수첩 링크를 붙여 넣어 주세요');location.href=location.pathname+'#'+v.split('#')[1];location.reload()}
+function setupHTML(){return `<div class="card" style="border-color:#f3c79f;background:#fffaf3"><h3 style="margin-top:0">🔗 이미 쓰던 수첩이 있어요</h3><p class="mut">다른 브라우저·기기에서 쓰던 수첩 링크를 붙여 넣으면 기록과 명단이 그대로 들어와요.</p>
+  <div class="row"><input class="in" id="jl" style="flex:1" placeholder="https://today119.github.io/class-year/#f=…"><button class="gbtn" onclick="joinLink()">불러오기</button></div></div>
+  <div class="card"><h3 style="margin-top:0">🌱 처음 시작하기</h3>
   <p class="mut">학년도와 반을 정하고 아이 명단을 붙여 넣어요. 이름은 이 기기에만 저장돼요.</p>
   <label class="f">학년도</label><input class="in" id="ny" value="${new Date().getMonth()<1?new Date().getFullYear()-1:new Date().getFullYear()}" inputmode="numeric">
   <label class="f">반 (예: 4-6)</label><input class="in" id="nc" placeholder="4-6">
