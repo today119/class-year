@@ -99,9 +99,11 @@ textarea.in{min-height:84px;line-height:1.5;resize:vertical}
 .dd{font-size:12px;font-weight:800;padding:3px 8px;border-radius:999px;background:var(--yel2);color:#9a6b00;white-space:nowrap}.dd.late{background:var(--red2);color:var(--red)}
 .tedit{font-size:17px;padding:4px;opacity:.75}
 .tdone summary{cursor:pointer;padding:10px 16px;color:var(--sub);font-weight:700;font-size:14px;border-top:1px dashed var(--line)}
-.kids{display:flex;gap:6px;overflow-x:auto;padding:4px 2px 10px;margin-bottom:6px}
-.kid{flex:none;width:72px;background:#fff;border:1.5px solid var(--line);border-radius:16px;padding:6px 4px;display:flex;flex-direction:column;align-items:center;position:relative}
-.kid span{font-size:24px}.kid b{font-family:Jua,sans-serif;font-weight:400;font-size:15px}.kid small{font-size:11px;color:var(--sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:64px}
+.kids{display:grid;grid-template-columns:repeat(var(--c,15),minmax(0,1fr));gap:5px;padding:4px 2px 10px;margin-bottom:6px}
+.kid{min-width:0;background:#fff;border:1.5px solid var(--line);border-radius:16px;padding:6px 4px;display:flex;flex-direction:column;align-items:center;position:relative}
+.kid span{font-size:24px}.kid b{font-family:Jua,sans-serif;font-weight:400;font-size:15px}.kid small{font-size:11px;color:var(--sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.kid span{font-size:clamp(15px,1.9vw,24px)}
+@media(max-width:760px){.kids{gap:3px}.kid{padding:4px 1px;border-radius:10px}.kid small{display:none}.kid b{font-size:13px}.kid i{top:-4px;right:-2px;font-size:9px;padding:0 3px}}
 .kid i{position:absolute;top:2px;right:4px;background:var(--red);color:#fff;font-style:normal;font-size:11px;font-weight:800;border-radius:9px;padding:0 5px}
 .kid.on{background:var(--main);border-color:var(--main);color:#fff;box-shadow:0 3px 0 #d46b22}.kid.on small{color:#fff}
 .khead{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.kav{font-size:44px}.khead h4{margin:0;font-family:Jua,sans-serif;font-weight:400;font-size:23px}
@@ -147,7 +149,7 @@ textarea.in{min-height:84px;line-height:1.5;resize:vertical}
 <div class="ov" id="ov" onclick="if(event.target===this)closeOv()"><div class="sheet" id="sheet"></div></div>
 <div class="toast" id="toast"></div>
 <script>
-const APPVER='20261209n';
+const APPVER='20261209o';
 const KEY='class_year_v1', NKEY='class_year_names_v1';
 const AREAS=['자율','동아리','진로'];
 const $=s=>document.querySelector(s);
@@ -248,6 +250,7 @@ function render(){
   if(!(N[S.cur]||[]).length)h+=`<div class="card" style="background:#fff3c4;border-color:#f5b400">📋 이 기기에는 아이 이름이 아직 없어요. <button class="gbtn" onclick="editRoster()">명단 붙여 넣기</button> 또는 처음 받은 긴 링크로 한 번 열어 주세요.</div>`;
   if(tab==='act')h+=actHTML(A);else if(tab==='abs')h+=absHTML(A);else if(tab==='stu')h+=stuHTML();else h+=rosHTML();
   m.innerHTML=h;
+  if(tab==='stu'){const k=m.querySelector('.kids .kid.on');if(k){const c=k.parentElement;c.scrollLeft=Math.max(0,k.offsetLeft-c.offsetLeft-(c.clientWidth-k.offsetWidth)/2)}}
 }
 function joinLink(){const v=($('#jl').value||'').trim(),m=v.match(/f=([a-z0-9]{10,16})/);if(!m)return toast('수첩 링크를 붙여 넣어 주세요');location.href=location.pathname+'#'+v.split('#')[1];location.reload()}
 function setupHTML(){return `<div class="card" style="border-color:#f3c79f;background:#fffaf3"><h3 style="margin-top:0">🔗 이미 쓰던 수첩이 있어요</h3><p class="mut">다른 브라우저·기기에서 쓰던 수첩 링크를 붙여 넣으면 기록과 명단이 그대로 들어와요.</p>
@@ -284,7 +287,7 @@ function absHTML(A){const L=A.filter(a=>(a.abs||[]).length||(a.late||[]).length)
   return h+`</table></div>`}
 let curStu=1,pinMin=false;
 function stuHTML(){const nm=names();if(fStu==='all'||!+fStu)fStu=String(curStu);const no=+fStu;curStu=no;const {txt,miss}=stuText(no),A=acts();const UT={};for(const b of A)for(let k=1;k<=nm.length;k++){if(k===no||stat(b,k)==='a')continue;const t=senFor(b,k);if(t)(UT[t]=UT[t]||new Set()).add(k)}
-  let h=`<div class="kids">${nm.map((n,i)=>{const k=i+1,ms=A.filter(a=>stat(a,k)==='a').length;return `<button class="kid ${k===no?'on':''}" onclick="fStu='${k}';render()"><span>${ani(k)}</span><b>${k}</b><small>${H(short(k).replace(/^\d+번\s*/,''))}</small>${ms?`<i>${ms}</i>`:''}</button>`}).join('')}</div>`;
+  let h=`<div class="kids" style="--c:${Math.ceil(nm.length/2)}">${nm.map((n,i)=>{const k=i+1,ms=A.filter(a=>stat(a,k)==='a').length;return `<button class="kid ${k===no?'on':''}" onclick="fStu='${k}';render()"><span>${ani(k)}</span><b>${k}</b><small>${H(short(k).replace(/^\d+번\s*/,''))}</small>${ms?`<i>${ms}</i>`:''}</button>`}).join('')}</div>`;
   h+=`<div class="card khead"><span class="kav">${ani(no)}</span><div style="flex:1"><h4>${H(sname(no))}</h4><div class="mut">${miss.length?`😷 결석 ${miss.length}번 · 그날 문장은 빠져요`:'🎉 모든 활동에 참여했어요'}${(()=>{const T=A.filter(x=>stat(x,no)!=='a'&&sensOf(x).length),d=T.filter(x=>pickIdx(x,no)>=0||skipd(x,no)).length,n=T.filter(x=>skipd(x,no)).length;return ` · ✍️ 고름 <b>${d}/${T.length}</b>${n?` (🚫 넣지 않음 ${n})`:''}`})()}</div></div>
     <div class="row"><button class="gbtn gray" ${no<=1?'disabled':''} onclick="fStu='${no-1}';render();scrollTo(0,0)">◀ 이전</button><button class="gbtn" ${no>=nm.length?'disabled':''} onclick="fStu='${no+1}';render();scrollTo(0,0)">다음 ▶</button></div></div>`;
   h+=`<div class="pin ${pinMin?'min':''}"><div class="pinh"><b>📝 ${ani(no)} ${H(short(no))} 완성 문장</b><span class="mut">고르면 바로 바뀌어요</span><div class="sp"></div><button class="gbtn gray" onclick="pinMin=!pinMin;const y=scrollY;render();scrollTo(0,y)">${pinMin?'▼ 펼치기':'▲ 접기'}</button></div>
