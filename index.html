@@ -147,7 +147,7 @@ textarea.in{min-height:84px;line-height:1.5;resize:vertical}
 <div class="ov" id="ov" onclick="if(event.target===this)closeOv()"><div class="sheet" id="sheet"></div></div>
 <div class="toast" id="toast"></div>
 <script>
-const APPVER='20261209m';
+const APPVER='20261209n';
 const KEY='class_year_v1', NKEY='class_year_names_v1';
 const AREAS=['자율','동아리','진로'];
 const $=s=>document.querySelector(s);
@@ -283,7 +283,7 @@ function absHTML(A){const L=A.filter(a=>(a.abs||[]).length||(a.late||[]).length)
   for(const no of [...kids].sort((a,b)=>a-b)){const ms=A.filter(a=>(a.abs||[]).includes(no));h+=`<tr><td style="white-space:nowrap"><b>${ani(no)} ${H(sname(no))}</b></td><td>${ms.map(a=>`${emo(a)} <b>${md(a.date)}</b> ${H(a.name||'')}`).join('<br>')}</td></tr>`}
   return h+`</table></div>`}
 let curStu=1,pinMin=false;
-function stuHTML(){const nm=names();if(fStu==='all'||!+fStu)fStu=String(curStu);const no=+fStu;curStu=no;const {txt,miss}=stuText(no),A=acts();
+function stuHTML(){const nm=names();if(fStu==='all'||!+fStu)fStu=String(curStu);const no=+fStu;curStu=no;const {txt,miss}=stuText(no),A=acts();const UT={};for(const b of A)for(let k=1;k<=nm.length;k++){if(k===no||stat(b,k)==='a')continue;const t=senFor(b,k);if(t)(UT[t]=UT[t]||new Set()).add(k)}
   let h=`<div class="kids">${nm.map((n,i)=>{const k=i+1,ms=A.filter(a=>stat(a,k)==='a').length;return `<button class="kid ${k===no?'on':''}" onclick="fStu='${k}';render()"><span>${ani(k)}</span><b>${k}</b><small>${H(short(k).replace(/^\d+번\s*/,''))}</small>${ms?`<i>${ms}</i>`:''}</button>`}).join('')}</div>`;
   h+=`<div class="card khead"><span class="kav">${ani(no)}</span><div style="flex:1"><h4>${H(sname(no))}</h4><div class="mut">${miss.length?`😷 결석 ${miss.length}번 · 그날 문장은 빠져요`:'🎉 모든 활동에 참여했어요'}${(()=>{const T=A.filter(x=>stat(x,no)!=='a'&&sensOf(x).length),d=T.filter(x=>pickIdx(x,no)>=0||skipd(x,no)).length,n=T.filter(x=>skipd(x,no)).length;return ` · ✍️ 고름 <b>${d}/${T.length}</b>${n?` (🚫 넣지 않음 ${n})`:''}`})()}</div></div>
     <div class="row"><button class="gbtn gray" ${no<=1?'disabled':''} onclick="fStu='${no-1}';render();scrollTo(0,0)">◀ 이전</button><button class="gbtn" ${no>=nm.length?'disabled':''} onclick="fStu='${no+1}';render();scrollTo(0,0)">다음 ▶</button></div></div>`;
@@ -294,7 +294,7 @@ function stuHTML(){const nm=names();if(fStu==='all'||!+fStu)fStu=String(curStu);
     for(const a of L){const S0=sensOf(a),st=stat(a,no),pi=pickIdx(a,no);
       h+=`<div class="pk ${st==='a'?'absd':''}"><div class="pkh"><span class="em">${emo(a)}</span><b>${md(a.date)}</b> ${H(a.name||'')}${st==='l'?' <span class="chip lt">🕐 조퇴·지각</span>':''}</div>`;
       if(st==='a')h+=`<div class="absmsg">😷 결석한 날이라 이 활동 문장은 기록에서 빠져요</div>`;
-      else{const sk=skipd(a,no),op=openPk.has(a.id)||pi<0&&!sk&&S0.length===1,ex=pi>=0,opt=i=>{const dup=A.some(b=>b!==a&&stat(b,no)!=='a'&&pickIdx(b,no)>=0&&senFor(b,no)===S0[i]),used=nm.map((_,j)=>j+1).filter(k=>k!==no&&stat(a,k)!=='a'&&a.pick&&a.pick[k]===i),me=i===pi;
+      else{const sk=skipd(a,no),op=openPk.has(a.id)||pi<0&&!sk&&S0.length===1,ex=pi>=0,opt=i=>{const dup=A.some(b=>b!==a&&stat(b,no)!=='a'&&pickIdx(b,no)>=0&&senFor(b,no)===S0[i]),used=[...(UT[S0[i]]||[])].sort((x,y)=>x-y),me=i===pi;
           return `<button class="opt ${me?(ex?'on':'on auto'):''} ${!me&&used.length?'used':''}" onclick="pickS('${a.id}',${no},${i})"><span class="ok">${me?'✅':used.length?'💜':'⚪'}</span><span class="ot">${H(S0[i])}${me?'<em class="tagx">한 번 더 누르면 빼요</em>':''}${dup&&!me?'<em class="tagd">⚠️ 이 아이 다른 날에 이미 넣은 문장</em>':''}${used.length?`<em class="tagu">💜 ${used.slice(0,6).map(k=>k+'번').join('·')}${used.length>6?' 외 '+(used.length-6)+'명':''} 사용</em>`:''}</span></button>`};
         const skb=`<button class="opt skip ${sk?'on':''}" onclick="pickS('${a.id}',${no},-1)"><span class="ok">${sk?'🚫':'⚪'}</span><span class="ot">이 활동은 넣지 않음${sk?'<em class="tagx">한 번 더 누르면 취소돼요</em>':''}</span></button>`;
         h+=`<div class="opts">${op?S0.map((_,i)=>opt(i)).join('')+skb:pi>=0?opt(pi):sk?skb:'<div class="nopk">⬜ 아직 고르지 않았어요</div>'}</div><button class="more" onclick="togPk('${a.id}')">${op?'▲ 접기':pi<0&&!sk?`✏️ 문장 고르기 <b>${S0.length}개</b>`:`🔄 다시 고르기 <b>${S0.length}개</b>`}</button>`}
