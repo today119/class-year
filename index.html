@@ -147,7 +147,7 @@ textarea.in{min-height:84px;line-height:1.5;resize:vertical}
 <div class="ov" id="ov" onclick="if(event.target===this)closeOv()"><div class="sheet" id="sheet"></div></div>
 <div class="toast" id="toast"></div>
 <script>
-const APPVER='20261209k';
+const APPVER='20261209m';
 const KEY='class_year_v1', NKEY='class_year_names_v1';
 const AREAS=['자율','동아리','진로'];
 const $=s=>document.querySelector(s);
@@ -181,11 +181,25 @@ const shareURL=()=>location.origin+location.pathname+'#f='+S.code;
 let pushT=null,pulling=false,initAt=0;
 function setCloud(st){const b=$('#cloud');b.textContent={ok:'☁️ 저장됨',busy:'☁️ 저장 중…',off:'☁️⚠️ 인터넷 확인'}[st]||'☁️';b.className='cloud '+st}
 function queuePush(){if(!S.code)return;clearTimeout(pushT);setCloud('busy');pushT=setTimeout(push,700)}
-async function push(){try{const r=await fetch(DB+S.code+'.json',{method:'PUT',body:JSON.stringify({at:S.at,d:S.lastD})});if(!r.ok)throw 0;setCloud('ok')}catch(e){setCloud('off')}}
+/* 두 기기·동시 수정 합치기: 마지막으로 맞춘 서버본(baseD)과 비교해 바뀐 칸만 가져온다 */
+const JS=JSON.stringify,isO=v=>v&&typeof v==='object'&&!Array.isArray(v);
+function m3(b,l,r){if(JS(l)===JS(b))return r;if(JS(r)===JS(b))return l;if(JS(l)===JS(r))return l;
+  if(isO(l)&&isO(r)){const bb=isO(b)?b:{},o={};for(const k of new Set([...Object.keys(bb),...Object.keys(l),...Object.keys(r)])){const v=k==='acts'?mActs(bb[k],l[k],r[k]):m3(bb[k],l[k],r[k]);if(v!==undefined)o[k]=v}return o}
+  return l===undefined?r:l}
+function mActs(b,l,r){const M=a=>Object.fromEntries((a||[]).map(x=>[x.id,x]));const m=m3(M(b),M(l),M(r));return Object.values(m||{})}
+function unionPicks(rd){const R=JSON.parse(rd).years||{};for(const y in S.years){if(!R[y])continue;for(const a of S.years[y].acts||[]){const ra=(R[y].acts||[]).find(x=>x.id===a.id);if(!ra||!a.pick)continue;ra.pick=ra.pick||{};for(const k in a.pick)if(!(k in ra.pick))ra.pick[k]=a.pick[k]}}S.years=R;if(!S.years[S.cur])S.cur=Object.keys(S.years).sort().pop()||''}
+function mergeIn(rd){const B=S.baseD?JSON.parse(S.baseD).years:{},R=JSON.parse(rd).years||{};S.years=m3(B,S.years,R)||{};if(!S.years[S.cur])S.cur=Object.keys(S.years).sort().pop()||''}
+async function push(){try{
+  const g=await fetch(DB+S.code+'.json?x='+Date.now());const j=g.ok?await g.json():null;
+  if(j&&j.d&&j.d!==S.baseD&&j.d!==S.lastD&&S.baseD){mergeIn(j.d);S.lastD=dataStr();if(!$('#ov').classList.contains('on')){const y=scrollY;render();scrollTo(0,y)}}
+  const sd=S.lastD,at=Math.max(Date.now(),S.at||0,((j&&j.at)||0)+1);
+  const r=await fetch(DB+S.code+'.json',{method:'PUT',body:JSON.stringify({at,d:sd})});if(!r.ok)throw 0;
+  S.at=at;S.baseD=sd;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}setCloud(S.lastD===sd?'ok':'busy');if(S.lastD!==sd)queuePush()}catch(e){setCloud('off')}}
 async function pull(force){if(!S.code||pulling)return;pulling=true;
   try{const r=await fetch(DB+S.code+'.json?x='+Date.now());if(!r.ok)throw 0;const j=await r.json();
     if(force===true&&(S.at||0)>initAt)force=false;
-    if(j&&j.d&&(force||j.at>(S.at||0))){const d=JSON.parse(j.d);S.years=d.years||{};if(d.ttCode)S.ttCode=d.ttCode;if(!S.years[S.cur])S.cur=d.cur||Object.keys(S.years).sort().pop()||'';S.lastD=j.d;S.at=j.at;
+    if(j&&j.d&&!force&&j.d!==S.lastD&&(!S.baseD||(j.at>(S.at||0)&&S.lastD!==S.baseD&&j.d!==S.baseD))){if(S.baseD)mergeIn(j.d);else unionPicks(j.d);S.baseD=j.d;S.lastD=dataStr();S.at=Math.max(Date.now(),j.at+1);try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}if(!$('#ov').classList.contains('on')){const y=scrollY;render();scrollTo(0,y)}queuePush();return 'got'}
+    if(j&&j.d&&(force||j.at>(S.at||0))){const d=JSON.parse(j.d);S.baseD=j.d;S.years=d.years||{};if(d.ttCode)S.ttCode=d.ttCode;if(!S.years[S.cur])S.cur=d.cur||Object.keys(S.years).sort().pop()||'';S.lastD=j.d;S.at=j.at;
       try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}if(!$('#ov').classList.contains('on'))render();setCloud('ok');return 'got'}
     else if(!j||!j.d||j.at<(S.at||0)){if(S.lastD)await push();return 'pushed'}
     setCloud('ok')}catch(e){setCloud('off')}finally{pulling=false}}
