@@ -42,7 +42,7 @@ main{max-width:1100px;margin:0 auto;padding:14px 16px 120px}
 .mut{color:var(--sub);font-size:14px}
 .big{font-family:Jua,sans-serif;font-weight:400!important;font-size:20px!important;display:block;width:100%;padding:14px;border-radius:14px;background:var(--main);color:#fff;font-weight:800;font-size:17px;text-align:center}
 .fab{font-family:Jua,sans-serif;font-weight:400!important;font-size:19px!important;position:fixed;right:20px;bottom:24px;z-index:6;padding:15px 22px;border-radius:999px;background:var(--main);color:#fff;font-weight:800;font-size:17px;box-shadow:0 6px 18px rgba(233,130,58,.35)}
-.gbtn{padding:8px 12px;border-radius:10px;background:var(--main2);color:#b85a14;font-weight:700;font-size:14px}
+.gbtn{white-space:nowrap;padding:8px 12px;border-radius:10px;background:var(--main2);color:#b85a14;font-weight:700;font-size:14px}
 .gbtn.gray{background:#f2eee9;color:#5b554e}
 table{border-collapse:collapse;width:100%;background:#fff;border-radius:14px;overflow:hidden}
 th,td{border-bottom:1px solid var(--line);padding:9px 10px;text-align:left;vertical-align:top;font-size:15px}
@@ -77,6 +77,20 @@ textarea.in{min-height:84px;line-height:1.5;resize:vertical}
 .flt{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
 .flt button{padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:#fff;font-size:14px;font-weight:700}
 .flt button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.hello{font-family:Jua,sans-serif;font-size:19px;color:#b85a14;margin:2px 4px 12px}
+.tgrid{display:grid;grid-template-columns:1fr;gap:14px}@media(min-width:820px){.tgrid{grid-template-columns:1fr 1fr}}
+.tcol{background:#fff;border:1.5px solid var(--line);border-radius:22px;padding:0 0 10px;box-shadow:0 3px 0 #f3e2cf;overflow:hidden}
+.th{font-family:Jua,sans-serif;font-size:21px;padding:12px 16px;display:flex;align-items:center}.th .tc{margin-left:auto;font-size:14px;opacity:.85}
+.tadd{display:flex;gap:6px;padding:10px 12px}.tadd .in{padding:9px 11px}
+.ti{display:flex;align-items:center;gap:10px;padding:10px 14px;border-top:1px dashed var(--line)}
+.tck{flex:none;width:30px;height:30px;border-radius:50%;border:2.5px solid #e7c9ad;background:#fffaf4;display:flex;align-items:center;justify-content:center;position:relative}
+.ti.done .tck{border-color:transparent;background:none}.stp{font-size:28px;animation:pop .35s ease-out}
+@keyframes pop{0%{transform:scale(2.2) rotate(-25deg);opacity:0}70%{transform:scale(.9) rotate(8deg);opacity:1}100%{transform:scale(1) rotate(-8deg)}}
+.tt{flex:1;font-size:16px;line-height:1.4;cursor:pointer}.tt small{display:block;color:var(--sub);font-size:13px}
+.ti.done .tt{color:#b3a99e;text-decoration:line-through;text-decoration-color:#f0a0a0;text-decoration-thickness:2px}
+.dd{font-size:12px;font-weight:800;padding:3px 8px;border-radius:999px;background:var(--yel2);color:#9a6b00;white-space:nowrap}.dd.late{background:var(--red2);color:var(--red)}
+.tedit{font-size:17px;padding:4px;opacity:.75}
+.tdone summary{cursor:pointer;padding:10px 16px;color:var(--sub);font-weight:700;font-size:14px;border-top:1px dashed var(--line)}
 .apps{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
 .app{display:flex;flex-direction:column;align-items:center;text-align:center;gap:4px;background:#fff;border:1.5px solid var(--line);border-radius:20px;padding:14px 10px;text-decoration:none;color:var(--ink);box-shadow:0 3px 0 #f3e2cf;transition:transform .12s}
 .app:active{transform:translateY(2px);box-shadow:0 1px 0 #f3e2cf}
@@ -93,7 +107,7 @@ textarea.in{min-height:84px;line-height:1.5;resize:vertical}
 <div class="ov" id="ov" onclick="if(event.target===this)closeOv()"><div class="sheet" id="sheet"></div></div>
 <div class="toast" id="toast"></div>
 <script>
-const APPVER='20261209a';
+const APPVER='20261209b';
 const KEY='class_year_v1', NKEY='class_year_names_v1';
 const AREAS=['자율','동아리','진로'];
 const $=s=>document.querySelector(s);
@@ -104,7 +118,7 @@ try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
 try{N=JSON.parse(localStorage.getItem(NKEY))}catch(e){}
 if(!S)S={years:{},cur:''};
 if(!N)N={};
-let mod='cc', tab='act', fArea='all', fStu='all';
+let mod=S.mod||'todo', tab='act', fArea='all', fStu='all';
 function Y(){return S.years[S.cur]}
 function names(){const y=Y();if(!y)return[];const nm=N[S.cur]||[];return Array.from({length:y.n||0},(_,i)=>nm[i]||'')}
 function sname(no){const n=names()[no-1];return n?`${no}번 ${n}`:`${no}번`}
@@ -121,7 +135,7 @@ function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');clea
 function saveN(){try{localStorage.setItem(NKEY,JSON.stringify(N))}catch(e){}}
 function save(){const d=dataStr();if(d!==S.lastD){S.lastD=d;S.at=Date.now();queuePush()}try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 const DB='https://matchmaker-28187-default-rtdb.asia-southeast1.firebasedatabase.app/changche/';
-const dataStr=()=>JSON.stringify({years:S.years,cur:S.cur});
+const dataStr=()=>JSON.stringify({years:S.years,cur:S.cur,ttCode:S.ttCode||''});
 const newCode=()=>{const c='abcdefghjkmnpqrstuvwxyz23456789';let r='';crypto.getRandomValues(new Uint8Array(12)).forEach(v=>r+=c[v%c.length]);return r};
 const shareURL=()=>location.origin+location.pathname+'#f='+S.code;
 let pushT=null,pulling=false,initAt=0;
@@ -131,7 +145,7 @@ async function push(){try{const r=await fetch(DB+S.code+'.json',{method:'PUT',bo
 async function pull(force){if(!S.code||pulling)return;pulling=true;
   try{const r=await fetch(DB+S.code+'.json?x='+Date.now());if(!r.ok)throw 0;const j=await r.json();
     if(force===true&&(S.at||0)>initAt)force=false;
-    if(j&&j.d&&(force||j.at>(S.at||0))){const d=JSON.parse(j.d);S.years=d.years||{};if(!S.years[S.cur])S.cur=d.cur||Object.keys(S.years).sort().pop()||'';S.lastD=j.d;S.at=j.at;
+    if(j&&j.d&&(force||j.at>(S.at||0))){const d=JSON.parse(j.d);S.years=d.years||{};if(d.ttCode)S.ttCode=d.ttCode;if(!S.years[S.cur])S.cur=d.cur||Object.keys(S.years).sort().pop()||'';S.lastD=j.d;S.at=j.at;
       try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}if(!$('#ov').classList.contains('on'))render();setCloud('ok');return 'got'}
     else if(!j||!j.d||j.at<(S.at||0)){if(S.lastD)await push();return 'pushed'}
     setCloud('ok')}catch(e){setCloud('off')}finally{pulling=false}}
@@ -155,7 +169,7 @@ function stuText(no){const o={자율:[],동아리:[],진로:[]},miss=[];
   return {txt:Object.fromEntries(AREAS.map(k=>[k,o[k].join(' ')])),miss}}
 
 /* ---------- 화면 ---------- */
-const MODS=[['cc','🍀 창체 출결·누가기록'],['apps','🧸 내 앱 모음'],['plus','🌱 출석 · 📝 수행평가 · 🎨 수업 자료 (곧 열려요)']];
+const MODS=[['todo','✅ 오늘 할 일'],['cc','🍀 창체 출결·누가기록'],['apps','🧸 내 앱 모음'],['plus','🌱 출석 · 📝 수행평가 · 🎨 수업 자료 (곧 열려요)']];
 const G='https://today119.github.io/';
 const APPS=[
  ['🏫 교실에서',[['⏰','째깍째깍 타이머','교실 전체화면 타이머·떠든 시간 모으기','class-timer/'],['🥁','두구두구 뽑기','한 명·짝·모둠·순서 랜덤 뽑기','random-pick/'],['🍭','모둠 칭찬판','사탕 병 모으기·특급 칭찬','group-praise/'],['✅','오늘의 확인','숙제 안 낸 친구 화면에 띄우기','homework-check/'],['🎲','보드게임 예약소','쉬는 시간 보드게임 공정하게 배정','boardgame-reserve/'],['🎶','리코더 계이름 노래방','MR에 맞춰 계이름이 차오르는 노래방','recorder-karaoke/'],['✨','반짝반짝 나를 발견하는 시간','공개수업 진행 화면','praise-timer/'],['🗣️','우리말 조사 도우미','설문·면담 조사 → 보고서','urimal-research/']]],
@@ -165,8 +179,9 @@ const APPS=[
 function appsHTML(){return `<p class="mut" style="margin:2px 4px 12px">누르면 새 창으로 열려요. 🔒 표시는 내 기록이 들어 있는 앱이라, 원래 쓰던 홈 화면 아이콘으로 여는 게 안전해요.</p>`+APPS.map(([t,L])=>`<h3 style="font-family:Jua,sans-serif;font-weight:400;font-size:20px;margin:16px 4px 8px">${t}</h3><div class="apps">${L.map(([e,n,d,u,lock])=>`<a class="app" href="${G+u}" target="_blank" rel="noopener"><span class="ae">${e}</span><b>${n}${lock?' 🔒':''}</b><small>${d}</small></a>`).join('')}</div>`).join('')}
 function render(){
   $('#yc').textContent=Y()?`${S.cur}학년도 ${Y().cls||''}`:'';
-  $('#mods').innerHTML=MODS.map(([k,t])=>`<button class="mod ${mod===k?'on':''} ${k==='plus'?'soon':''}" onclick="${k==='plus'?"toast('행사·성적 등 다음 탭은 차례로 붙일게요')":`mod='${k}';render()`}">${t}</button>`).join('');
+  $('#mods').innerHTML=MODS.map(([k,t])=>`<button class="mod ${mod===k?'on':''} ${k==='plus'?'soon':''}" onclick="${k==='plus'?"toast('다음 탭은 차례로 붙일게요 🌱')":`mod='${k}';S.mod=mod;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){};render()`}">${t}</button>`).join('');
   const m=$('#main');
+  if(mod==='todo'){$('#fab').style.display='none';m.innerHTML=todoHTML();return}
   if(mod==='apps'){$('#fab').style.display='none';m.innerHTML=appsHTML();return}
   if(!Y()){$('#fab').style.display='none';m.innerHTML=setupHTML();return}
   $('#fab').style.display=tab==='act'?'':'none';
@@ -216,6 +231,66 @@ function stuHTML(){const nm=names();
 function rosHTML(){const nm=names();return `<div class="card"><div class="row"><h3 style="margin:0">${S.cur}학년도 ${H(Y().cls||'')} · ${nm.length}명</h3><div class="sp"></div><button class="gbtn" onclick="editRoster()">✏️ 명단 고치기</button></div>
   <p class="mut">이름은 이 기기에만 저장돼요. 온라인에는 번호만 올라가요. 다른 기기에서는 명단만 한 번 붙여 넣으면 돼요.</p>
   <div class="grid">${nm.map((n,i)=>`<div class="st">${ani(i+1)} ${i+1}번<small>${H(n)||'(이름 없음)'}</small></div>`).join('')}</div></div>`}
+
+
+/* ---------- 할 일 (「오늘 꼭! 할 일」 앱과 같은 기록) ---------- */
+const PL={work:['🏫','직장','#4c7bd9','#e4ecfc'],home:['🏠','집','#e9823a','#fde9d8']};
+const TDB='https://matchmaker-28187-default-rtdb.asia-southeast1.firebasedatabase.app/today_todo/';
+const TSTAMP=['잘했<br>어요','최고','완료!','멋져','굿잡'],SEMO={'최고':'💯','완료!':'✅','멋져':'✨','굿잡':'👍'};
+const pad=n=>String(n).padStart(2,'0');
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())};
+const TWORK=/수업|채점|평가|성적|생기부|세특|공문|결재|기안|회의|협의|연수|학교|교실|학생|학부모|상담|출장|보고서|업무|ppt|PPT|교무|행정|수행|창체|나이스|동아리/;
+let TT=null,ttErr='',ttBusy=false;
+const SUG=[['work','🍀','2학기 창체 특기사항 고치기 (29번 판하피치 문장·띄어쓰기)'],['work','🗳️','12/11 전교학생회선거 결석생 수첩에 넣기'],['work','📝','창체 자율 문장 글자 수 확인'],['home','📚','구몬 1월 휴회 선생님께 말하기 (이번 달 안)'],['home','✈️','호주 ETA 4명 신청'],['home','🏨','멜버른 숙소 무료취소 기한 확인 (12/29)'],['home','✏️','연아 문장 나누기 학습지 출력']];
+function ttCode(){return S.ttCode||''}
+async function ttLoad(){if(!ttCode()||ttBusy)return;ttBusy=true;try{const r=await fetch(TDB+ttCode()+'.json?x='+Date.now());if(!r.ok)throw 0;const j=await r.json();
+  if(!j||!j.d){ttErr='이 코드에 할 일 기록이 없어요. 링크를 다시 확인해 주세요.';TT=null}else{TT=JSON.parse(j.d);TT._at=j.at;ttErr=''}}catch(e){ttErr='인터넷 연결을 확인해 주세요.'}finally{ttBusy=false}
+  if(mod==='todo'&&!$('#ov').classList.contains('on')&&!(document.activeElement&&document.activeElement.id&&document.activeElement.id.startsWith('ta_')))render()}
+async function ttMut(fn){try{const r=await fetch(TDB+ttCode()+'.json?x='+Date.now());const j=await r.json();const d=JSON.parse(j.d);
+  if(!d.days)d.days={};const t=today();if(!d.days[t])d.days[t]=[];(d.routines||[]).forEach(r=>{if(!d.days[t].some(x=>x.r===r.id))d.days[t].push({id:uid(),t:r.t,ic:r.ic,star:!!r.star,pl:r.pl||'home',r:r.id,done:false})});
+  const msg=fn(d);const at=Math.max(Date.now(),(j.at||0)+1);const ds=JSON.stringify(d);
+  const w=await fetch(TDB+ttCode()+'.json',{method:'PUT',body:JSON.stringify({at,d:ds})});if(!w.ok)throw 0;TT=d;TT._at=at;render();if(msg)toast(msg)}catch(e){toast('⚠️ 저장 실패 · 인터넷 확인')}}
+function connectTT(){const v=($('#ttc').value||'').trim(),m=v.match(/f=([a-z0-9]{10,16})/)||v.match(/^([a-z0-9]{10,16})$/);
+  if(!m)return toast('「오늘 꼭! 할 일」 링크를 붙여 넣어 주세요');S.ttCode=m[1];save();TT=null;ttLoad().then(()=>{if(TT)toast('🔗 오늘 꼭! 할 일과 연결됐어요!')})}
+function todoHTML(){
+  if(!ttCode())return `<div class="card"><h3 style="margin-top:0;font-family:Jua,sans-serif;font-weight:400;font-size:22px">🔗 폰의 「오늘 꼭! 할 일」과 연결하기</h3>
+   <p>연결하면 폰에서 쓰는 할 일이 여기에 그대로 보이고, 여기서 체크해도 폰에 바로 반영돼요.</p>
+   <ol style="line-height:1.8;padding-left:20px;margin:6px 0 12px"><li>폰에서 <b>📝 오늘 꼭! 할 일</b>을 열어요</li><li>⚙️ 설정 → <b>내 링크 복사</b></li><li>아래 칸에 붙여 넣고 연결!</li></ol>
+   <div class="row"><input class="in" id="ttc" style="flex:1" placeholder="https://today119.github.io/today-todo/#f=…"><button class="gbtn" onclick="connectTT()">연결하기</button></div>
+   <p class="mut">한 번만 연결하면 학교 PC·다른 기기에서도 자동으로 연결돼요.</p></div>`;
+  if(!TT){if(!ttBusy)ttLoad();return `<div class="card mut">${ttErr?'⚠️ '+H(ttErr)+` <button class="gbtn gray" onclick="S.ttCode='';save();render()">다시 연결</button>`:'☁️ 할 일 불러오는 중…'}</div>`}
+  const t=today(),L=(TT.days&&TT.days[t])||[];const rt=(TT.routines||[]).filter(r=>!L.some(x=>x.r===r.id)).map(r=>({id:'r_'+r.id,t:r.t,ic:r.ic,star:!!r.star,pl:r.pl||'home',r:r.id,done:false}));
+  const all=[...L,...rt];
+  const up=Object.keys(TT.days||{}).filter(k=>k>t).sort().slice(0,40).flatMap(k=>TT.days[k].filter(x=>!x.done).map(x=>({...x,_d:k}))).slice(0,8);
+  const col=pl=>{const on=all.filter(x=>(x.pl||'home')===pl&&!x.done).sort((a,b)=>(b.star?1:0)-(a.star?1:0)),off=all.filter(x=>(x.pl||'home')===pl&&x.done);const[e,n,c,bg]=PL[pl];
+    return `<div class="tcol"><div class="th" style="background:${bg};color:${c}">${e} ${n}에서 할 일 <span class="tc">${on.length?on.length+'개 남음':(off.length?'다 했어요! 🎉':'')}</span></div>
+    <div class="tadd"><input class="in" id="ta_${pl}" placeholder="${pl==='work'?'예) 생활기록부 점검':'예) 연아 학습지 출력'}" onkeydown="if(event.key==='Enter'&&!event.isComposing)addT('${pl}')"><button class="gbtn" onclick="addT('${pl}')">＋ 넣기</button></div>
+    ${on.map(tItem).join('')||'<div class="mut" style="padding:10px 16px">할 일이 없어요 ☕</div>'}
+    ${off.length?`<details class="tdone"><summary>완료한 일 ${off.length}개 ✨</summary>${off.map(tItem).join('')}</details>`:''}</div>`};
+  const sug=SUG.filter(([pl,e,tx])=>!Object.values(TT.days||{}).some(L=>L.some(x=>x.t.includes(tx.slice(0,10)))));
+  return `<div class="hello">🌞 ${new Date().toLocaleDateString('ko-KR',{month:'long',day:'numeric',weekday:'long'})} · 오늘도 화이팅! <span class="mut" style="font-family:Pretendard">📱 폰 「오늘 꼭! 할 일」과 같이 바뀌어요</span></div>
+  <div class="tgrid">${col('work')}${col('home')}</div>
+  ${up.length?`<div class="card" style="margin-top:14px"><b style="font-family:Jua,sans-serif;font-weight:400;font-size:19px">📅 다가오는 할 일</b><div class="chips" style="margin-top:8px">${up.map(x=>`<span class="chip lt">${md(x._d)} ${PL[x.pl||'home'][0]} ${H(x.t)}</span>`).join('')}</div></div>`:''}
+  ${sug.length?`<div class="card" style="margin-top:14px"><b style="font-family:Jua,sans-serif;font-weight:400;font-size:19px">💡 저랑 얘기하다 나온 할 일</b> <span class="mut">누르면 오늘 할 일에 들어가요</span><div class="chips" style="margin-top:8px">${sug.map(([pl,e,tx],i)=>`<button class="chip ok" onclick="addSug(${SUG.findIndex(s=>s[2]===tx)})">＋ ${PL[pl][0]} ${e} ${H(tx)}</button>`).join('')}</div></div>`:''}`}
+function tItem(x){const st=x.stamp?(SEMO[x.stamp]||'💮'):'💮';
+  return `<div class="ti ${x.done?'done':''}"><button class="tck" onclick="tgT('${x.id}')">${x.done?`<span class="stp">${st}</span>`:''}</button>
+  <div class="tt" onclick="tgT('${x.id}')">${x.star?'⭐ ':''}${x.ic?x.ic+' ':''}${H(x.t)}${x.r?' <small style="display:inline;color:#b39b84">🔁 매일</small>':''}</div><button class="tedit" onclick="edT('${x.id}')">✏️</button></div>`}
+function addT(pl){const i=$('#ta_'+pl),t=(i.value||'').trim();if(!t)return;i.value='';ttMut(d=>{d.days[today()].push({id:uid(),t,ic:pl==='work'?'📌':'📝',star:false,pl,done:false});return '넣었어요 ✏️'})}
+function addSug(k){const[pl,e,t]=SUG[k];ttMut(d=>{d.days[today()].push({id:uid(),t,ic:e,star:false,pl,done:false});return '오늘 할 일에 넣었어요'})}
+function tgT(id){ttMut(d=>{const L=d.days[today()];let x=L.find(y=>y.id===id);if(!x&&id.startsWith('r_'))x=L.find(y=>y.r===id.slice(2));if(!x)return;x.done=!x.done;x.doneAt=x.done?Date.now():0;
+  if(x.done){x.stamp=TSTAMP[Math.floor(Math.random()*TSTAMP.length)];const left=L.filter(y=>(y.pl||'home')===(x.pl||'home')&&!y.done).length;return left?['잘했어요! 💮','하나 끝! 👏','최고예요 💯','멋져요 ✨'][Math.floor(Math.random()*4)]:`${PL[x.pl||'home'][0]} ${PL[x.pl||'home'][1]} 할 일 다 끝! 🎉🎉`}delete x.stamp;return ''})}
+function edT(id){const L=(TT.days[today()]||[]);const x=L.find(y=>y.id===id)||L.find(y=>'r_'+y.r===id);if(!x)return toast('폰에서 한 번 열면 고칠 수 있어요');
+  $('#sheet').innerHTML=`<div class="sh"><h3>✏️ 할 일 고치기</h3><div class="sp"></div><button class="ib" onclick="closeOv()">닫기</button></div>
+  <label class="f">할 일</label><input class="in" id="et" value="${H(x.t)}">
+  <label class="f">어디서</label><div class="seg" id="epl">${Object.entries(PL).map(([k,[e,n]])=>`<button data-k="${k}" class="${(x.pl||'home')===k?'on 자율':''}" onclick="document.querySelectorAll('#epl button').forEach(b=>b.className='');this.className='on 자율'">${e} ${n}</button>`).join('')}</div>
+  <label class="f">⭐ 중요</label><div class="seg" id="est"><button class="${x.star?'on 진로':''}" onclick="this.classList.toggle('on');this.classList.toggle('진로')">⭐ 중요한 일</button></div>
+  <div style="height:16px"></div><button class="big" onclick="svT('${x.id}')">저장하기</button>
+  <div style="text-align:center;margin-top:14px"><button class="danger" onclick="if(confirm('지울까요?')){closeOv();ttMut(d=>{d.days[today()]=d.days[today()].filter(y=>y.id!=='${x.id}');return '지웠어요'})}">이 할 일 지우기</button></div>`;
+  $('#ov').classList.add('on')}
+function svT(id){const t=$('#et').value.trim(),pl=document.querySelector('#epl button.on')?.dataset.k,star=document.querySelector('#est button').classList.contains('on');closeOv();
+  ttMut(d=>{const x=d.days[today()].find(y=>y.id===id);if(!x)return;if(t)x.t=t;if(pl)x.pl=pl;x.star=star;return '고쳤어요'})}
+setInterval(()=>{if(mod==='todo'&&!document.hidden)ttLoad()},20000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&mod==='todo')ttLoad()});
 
 /* ---------- 활동 넣기·고치기 ---------- */
 let ed=null;
