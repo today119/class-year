@@ -123,6 +123,8 @@ textarea.in{min-height:84px;line-height:1.5;resize:vertical}
 .tagc{display:block;font-style:normal;font-size:12px;color:#c56a1c;margin-top:2px}
 .edbox{border:2px solid var(--main);border-radius:14px;padding:8px;background:#fffaf3}.edbox textarea{width:100%;box-sizing:border-box;border:1px solid var(--line);border-radius:10px;padding:8px;font:inherit;font-size:14.5px;line-height:1.55;resize:vertical}.edbox .row{display:flex;gap:6px;align-items:center;margin-top:6px}
 .more.ed{margin-right:6px}
+.psen{cursor:pointer;border-radius:6px;padding:1px 2px;transition:background .15s}.psen:hover{background:#ffe9d2}.psen.cu{background:#fff1dc;box-shadow:inset 0 -2px 0 #f3b16b}
+.edbox.pe{display:block;margin:6px 0}.edbox.pe .row{display:flex}
 .nopk{padding:10px 12px;border:1.5px dashed #d9cfc4;border-radius:12px;color:#a89a8c;font-size:.92em;background:#fffdf9}
 .opt.used{background:#f4efff;border-color:#d9c8fb;color:#6b5a8e}
 .tagx,.tagu{display:block;font-style:normal;font-size:12px;font-weight:700;margin-top:3px}.tagx{color:var(--grn)}.tagu{color:#8a63d2}
@@ -152,7 +154,7 @@ textarea.in{min-height:84px;line-height:1.5;resize:vertical}
 <div class="ov" id="ov" onclick="if(event.target===this)closeOv()"><div class="sheet" id="sheet"></div></div>
 <div class="toast" id="toast"></div>
 <script>
-const APPVER='20261209p';
+const APPVER='20261209q';
 const KEY='class_year_v1', NKEY='class_year_names_v1';
 const AREAS=['자율','동아리','진로'];
 const $=s=>document.querySelector(s);
@@ -295,7 +297,7 @@ function stuHTML(){const nm=names();if(fStu==='all'||!+fStu)fStu=String(curStu);
   h+=`<div class="card khead"><span class="kav">${ani(no)}</span><div style="flex:1"><h4>${H(sname(no))}</h4><div class="mut">${miss.length?`😷 결석 ${miss.length}번 · 그날 문장은 빠져요`:'🎉 모든 활동에 참여했어요'}${(()=>{const T=A.filter(x=>stat(x,no)!=='a'&&sensOf(x).length),d=T.filter(x=>pickIdx(x,no)>=0||skipd(x,no)).length,n=T.filter(x=>skipd(x,no)).length;return ` · ✍️ 고름 <b>${d}/${T.length}</b>${n?` (🚫 넣지 않음 ${n})`:''}`})()}</div></div>
     <div class="row"><button class="gbtn gray" ${no<=1?'disabled':''} onclick="fStu='${no-1}';render();scrollTo(0,0)">◀ 이전</button><button class="gbtn" ${no>=nm.length?'disabled':''} onclick="fStu='${no+1}';render();scrollTo(0,0)">다음 ▶</button></div></div>`;
   h+=`<div class="pin ${pinMin?'min':''}"><div class="pinh"><b>📝 ${ani(no)} ${H(short(no))} 완성 문장</b><span class="mut">고르면 바로 바뀌어요</span><div class="sp"></div><button class="gbtn gray" onclick="pinMin=!pinMin;const y=scrollY;render();scrollTo(0,y)">${pinMin?'▼ 펼치기':'▲ 접기'}</button></div>
-    ${AREAS.filter(k=>A.some(a=>a.area===k)).map(k=>`<div class="pina"><div class="h"><span class="ar ${k}">${{자율:'🍀',동아리:'🎈',진로:'🌟'}[k]} ${k}</span><span class="cnt ${txt[k].length>500?'over':''}">${txt[k].length}자</span><div class="sp"></div><button class="gbtn" onclick="cp(${no},'${k}')">📋 복사</button></div>${pinMin?'':`<p>${H(txt[k])||'<span class="mut">아직 고른 문장이 없어요 · 아래에서 골라 주세요</span>'}</p>`}</div>`).join('')}</div>`;
+    ${AREAS.filter(k=>A.some(a=>a.area===k)).map(k=>`<div class="pina"><div class="h"><span class="ar ${k}">${{자율:'🍀',동아리:'🎈',진로:'🌟'}[k]} ${k}</span><span class="cnt ${txt[k].length>500?'over':''}">${txt[k].length}자</span><div class="sp"></div><button class="gbtn" onclick="cp(${no},'${k}')">📋 복사</button></div>${pinMin?'':`<p>${(()=>{const Ls=A.filter(a=>a.area===k&&stat(a,no)!=='a'&&senFor(a,no));if(!Ls.length)return '<span class="mut">아직 고른 문장이 없어요 · 아래에서 골라 주세요</span>';return Ls.map(a=>{const t=senFor(a,no),c=a.cust&&a.cust[no];if(edK==='P|'+a.id+'|'+no)return `<span class="edbox pe"><textarea id="edta" rows="3" oninput="$('#edcnt').textContent=this.value.trim().length+'자'">${H(t)}</textarea><span class="row"><span id="edcnt" class="mut">${t.length}자</span><span class="sp"></span>${c?`<button class="gbtn gray" onclick="rsS('${a.id}',${no})">↩️ 원래대로</button>`:''}<button class="gbtn gray" onclick="edK='';rr()">취소</button><button class="gbtn" onclick="svS('${a.id}',${no})">💾 저장</button></span></span>`;return `<span class="psen ${c?'cu':''}" title="눌러서 고치기" onclick="edP('${a.id}',${no})">${H(t)}</span>`}).join(' ')})()}</p><div class="mut" style="font-size:12px">✏️ 문장을 누르면 바로 고칠 수 있어요</div>`}</div>`).join('')}</div>`;
   for(const k of AREAS){const L=A.filter(a=>a.area===k);if(!L.length)continue;const E={자율:'🍀',동아리:'🎈',진로:'🌟'}[k];
     h+=`<div class="asec"><div class="ash ${k}">${E} ${k} <span>${L.length}개 활동</span></div>`;
     for(const a of L){const S0=sensOf(a),st=stat(a,no),pi=pickIdx(a,no);
@@ -313,6 +315,7 @@ function stuHTML(){const nm=names();if(fStu==='all'||!+fStu)fStu=String(curStu);
 const openPk=new Set();function togPk(id){openPk.has(id)?openPk.delete(id):openPk.add(id);const y=scrollY;render();scrollTo(0,y)}
 let edK='';const rr=()=>{const y=scrollY;render();scrollTo(0,y)};
 function edS(id,no){edK=id+'|'+no;rr();const t=$('#edta');if(t){t.focus();t.setSelectionRange(t.value.length,t.value.length)}}
+function edP(id,no){edK='P|'+id+'|'+no;rr();const t=$('#edta');if(t){t.focus();t.setSelectionRange(t.value.length,t.value.length)}}
 function svS(id,no){const a=Y().acts.find(x=>x.id===id),v=$('#edta').value.replace(/\s+/g,' ').trim(),o=origFor(a,no);if(!a.cust)a.cust={};if(!v||v===o)delete a.cust[no];else a.cust[no]=v;edK='';save();rr();toast(`✏️ ${short(no)} 문장을 고쳤어요`)}
 function rsS(id,no){const a=Y().acts.find(x=>x.id===id);if(a.cust)delete a.cust[no];edK='';save();rr();toast('↩️ 원래 문장으로 돌렸어요')}
 function pickS(id,no,i){const a=Y().acts.find(x=>x.id===id);if(!a.pick)a.pick={};if(a.cust)delete a.cust[no];edK='';const off=a.pick[no]===i;if(off)delete a.pick[no];else a.pick[no]=i;openPk.delete(id);save();const y=scrollY;render();scrollTo(0,y);toast(off?`${ani(no)} ${short(no)} 선택을 취소했어요`:i<0?`🚫 ${short(no)}에게는 이 활동을 넣지 않아요`:`${ani(no)} ${short(no)}에게 넣었어요`)}
