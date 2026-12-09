@@ -141,6 +141,24 @@ textarea.in{min-height:84px;line-height:1.5;resize:vertical}
 .app{display:flex;flex-direction:column;align-items:center;text-align:center;gap:4px;background:#fff;border:1.5px solid var(--line);border-radius:20px;padding:14px 10px;text-decoration:none;color:var(--ink);box-shadow:0 3px 0 #f3e2cf;transition:transform .12s}
 .app:active{transform:translateY(2px);box-shadow:0 1px 0 #f3e2cf}
 .app .ae{font-size:38px}.app b{font-family:Jua,sans-serif;font-weight:400;font-size:17px}.app small{font-size:12.5px;color:var(--sub);line-height:1.35}
+.calh{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px}.calh b{font-family:Jua,sans-serif;font-weight:400;font-size:24px;color:#b85a14}
+.calw,.calg{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}.calw div{text-align:center;font-weight:800;font-size:13px;color:var(--sub);padding:2px}.calw .sun{color:var(--red)}.calw .sat{color:var(--jy)}
+.cd{min-height:96px;background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:5px 5px 6px;display:flex;flex-direction:column;align-items:stretch;gap:2px;text-align:left;overflow:hidden}
+.cd .cn{font-family:Jua,sans-serif;font-size:16px}.cd.sun .cn{color:var(--red)}.cd.sat .cn{color:var(--jy)}.cd.oth{opacity:.4}
+.cd.tod .cn{background:var(--main);color:#fff!important;border-radius:999px;padding:0 7px;align-self:flex-start}.cd.sel{border-color:var(--main);box-shadow:0 0 0 2px var(--main2);background:#fffaf3}
+.hol{font-size:10.5px;color:var(--red);font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ce{font-size:12px;line-height:1.3;padding:2px 5px;border-radius:7px;background:var(--jy2);color:#2f5bb0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ce.hm{background:var(--main2);color:#b85a14}.ce.dn{text-decoration:line-through;opacity:.55}.cm{font-size:11px;color:var(--sub);padding-left:3px}
+.calp{margin-top:12px}.cpd{font-family:Jua,sans-serif;font-weight:400;font-size:21px;color:#b85a14}.crp summary{cursor:pointer;color:var(--sub);font-weight:700;font-size:14px}
+@media(max-width:760px){.calg{gap:3px}.cd{min-height:62px;padding:3px;border-radius:10px}.ce{font-size:0;padding:0;height:7px;border-radius:4px}.cd .cn{font-size:14px}.hol{font-size:9px}}
+.bsum{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px;margin-bottom:12px}.bsum>div{background:#fff;border:1.5px solid var(--line);border-radius:18px;padding:10px 14px;box-shadow:0 3px 0 #f3e2cf;font-size:14px;color:var(--sub)}
+.bsum b{display:block;font-family:Jua,sans-serif;font-weight:400;font-size:22px;color:var(--ink)}.bsum small{font-size:13px;font-weight:700}.bbud{cursor:pointer;background:#fffaf0!important;border-color:#f5d48a!important}
+.bar{display:block;height:8px;border-radius:9px;background:#f2eee9;margin-top:6px;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,#f5b400,#e9823a)}
+.bl{display:grid;grid-template-columns:1fr;gap:8px}@media(min-width:1000px){.bl{grid-template-columns:1fr 1fr}}
+.bi{display:flex;align-items:flex-start;gap:10px;background:#fff;border:1.5px solid var(--line);border-radius:18px;padding:10px 12px;box-shadow:0 2px 0 #f3e2cf;flex-wrap:wrap}.bi.edbox{display:block}.bi.got{opacity:.75;margin-top:8px}.bi.got .bt b{text-decoration:line-through;text-decoration-color:#9ad3b5}
+.bck{flex:none;width:58px;padding:4px 2px;border-radius:12px;background:#fffaf4;border:2px solid #e7c9ad;font-size:20px;display:flex;flex-direction:column;align-items:center;line-height:1.1}.bck small{font-size:10.5px;font-weight:800;color:#b85a14;margin-top:2px}.bi.got .bck{border-color:#9ad3b5;background:#eefaf3}.bi.got .bck small{color:var(--grn)}.bie{font-size:30px;line-height:1.2}
+.bt{flex:1;min-width:150px}.bt b{font-size:16.5px}.bstar{font-size:17px;color:#d8c9b9}.bstar.on{color:var(--yel)}
+.bmeta{display:flex;gap:8px;flex-wrap:wrap;font-size:13.5px;margin-top:3px;align-items:center}.bcat{font-size:12px;font-weight:800;padding:2px 8px;border-radius:999px;background:#f5efe8;color:#7a6d60}
+.bmemo{font-size:13.5px;color:#6b6157;margin-top:4px}.bact{display:flex;gap:6px;align-items:center;margin-left:auto}.bact a{text-decoration:none}
 @media print{.top,.fab,.tabs,.flt,.gbtn{display:none!important}body{background:#fff}.card{break-inside:avoid}}
 </style></head><body>
 <div class="top"><div class="tr">
@@ -154,7 +172,7 @@ textarea.in{min-height:84px;line-height:1.5;resize:vertical}
 <div class="ov" id="ov" onclick="if(event.target===this)closeOv()"><div class="sheet" id="sheet"></div></div>
 <div class="toast" id="toast"></div>
 <script>
-const APPVER='20261209q';
+const APPVER='20261210a';
 const KEY='class_year_v1', NKEY='class_year_names_v1';
 const AREAS=['자율','동아리','진로'];
 const $=s=>document.querySelector(s);
@@ -235,7 +253,7 @@ function stuText(no){const o={자율:[],동아리:[],진로:[]},miss=[];
   return {txt:Object.fromEntries(AREAS.map(k=>[k,o[k].join(' ')])),miss}}
 
 /* ---------- 화면 ---------- */
-const MODS=[['todo','✅ 오늘 할 일'],['cc','🍀 창체 출결·누가기록'],['apps','🧸 내 앱 모음'],['plus','🎨 수업 자료 · 🌱 출석 · 📝 수행평가 (곧 열려요)']];
+const MODS=[['todo','✅ 오늘 할 일'],['cal','📅 업무 달력'],['cc','🍀 창체 출결·누가기록'],['buy','🛒 학급 살 물건'],['apps','🧸 내 앱 모음'],['plus','🎨 수업 자료 · 🌱 출석 · 📝 수행평가 (곧 열려요)']];
 const G='https://today119.github.io/';
 const APPS=[
  ['🏫 교실에서',[['⏰','째깍째깍 타이머','교실 전체화면 타이머·떠든 시간 모으기','class-timer/'],['🥁','두구두구 뽑기','한 명·짝·모둠·순서 랜덤 뽑기','random-pick/'],['🍭','모둠 칭찬판','사탕 병 모으기·특급 칭찬','group-praise/'],['✅','오늘의 확인','숙제 안 낸 친구 화면에 띄우기','homework-check/'],['🎲','보드게임 예약소','쉬는 시간 보드게임 공정하게 배정','boardgame-reserve/'],['🎶','리코더 계이름 노래방','MR에 맞춰 계이름이 차오르는 노래방','recorder-karaoke/'],['✨','반짝반짝 나를 발견하는 시간','공개수업 진행 화면','praise-timer/'],['🗣️','우리말 조사 도우미','설문·면담 조사 → 보고서','urimal-research/']]],
@@ -248,6 +266,8 @@ function render(){
   $('#mods').innerHTML=MODS.map(([k,t])=>`<button class="mod ${mod===k?'on':''} ${k==='plus'?'soon':''}" onclick="${k==='plus'?"toast('다음 탭은 차례로 붙일게요 🌱')":`mod='${k}';S.mod=mod;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){};render()`}">${t}</button>`).join('');
   const m=$('#main');
   if(mod==='todo'){$('#fab').style.display='none';m.innerHTML=todoHTML();return}
+  if(mod==='cal'){$('#fab').style.display='none';m.innerHTML=calHTML();return}
+  if(mod==='buy'){$('#fab').style.display='none';m.innerHTML=buyHTML();return}
   if(mod==='apps'){$('#fab').style.display='none';m.innerHTML=appsHTML();return}
   if(!Y()){$('#fab').style.display='none';m.innerHTML=setupHTML();return}
   $('#fab').style.display=tab==='act'?'':'none';
@@ -331,7 +351,7 @@ const SUG=[['work','🍀','2학기 창체 특기사항 고치기 (29번 판하�
 function ttCode(){return S.ttCode||''}
 async function ttLoad(){if(!ttCode()||ttBusy)return;ttBusy=true;try{const r=await fetch(TDB+ttCode()+'.json?x='+Date.now());if(!r.ok)throw 0;const j=await r.json();
   if(!j||!j.d){ttErr='이 코드에 할 일 기록이 없어요. 링크를 다시 확인해 주세요.';TT=null}else{TT=JSON.parse(j.d);TT._at=j.at;ttErr=''}}catch(e){ttErr='인터넷 연결을 확인해 주세요.'}finally{ttBusy=false}
-  if(mod==='todo'&&!$('#ov').classList.contains('on')&&!(document.activeElement&&document.activeElement.id&&document.activeElement.id.startsWith('ta_')))render()}
+  if((mod==='todo'||mod==='cal')&&!$('#ov').classList.contains('on')&&!(document.activeElement&&document.activeElement.id&&(document.activeElement.id.startsWith('ta_')||document.activeElement.id.startsWith('c'))))rr()}
 async function ttMut(fn){try{const r=await fetch(TDB+ttCode()+'.json?x='+Date.now());const j=await r.json();const d=JSON.parse(j.d);
   if(!d.days)d.days={};const t=today();if(!d.days[t])d.days[t]=[];(d.routines||[]).forEach(r=>{if(!d.days[t].some(x=>x.r===r.id))d.days[t].push({id:uid(),t:r.t,ic:r.ic,star:!!r.star,pl:r.pl||'home',r:r.id,done:false})});
   const msg=fn(d);const at=Math.max(Date.now(),(j.at||0)+1);const ds=JSON.stringify(d);
@@ -433,6 +453,128 @@ function editRoster(){$('#sheet').innerHTML=`<div class="sh"><h3>✏️ 명단 �
   $('#ov').classList.add('on')}
 function bk(){const b=new Blob([JSON.stringify({S:{years:S.years,cur:S.cur},N},null,1)],{type:'application/json'}),u=URL.createObjectURL(b),l=document.createElement('a');l.href=u;l.download=`우리반수첩_백업_${new Date().toISOString().slice(0,10)}.json`;l.click()}
 function rs(f){if(!f)return;f.text().then(t=>{const o=JSON.parse(t);if(!o.S||!confirm('백업으로 덮어쓸까요?'))return;S.years=o.S.years;S.cur=o.S.cur;Object.assign(N,o.N||{});saveN();save();closeOv();render();toast('백업을 불러왔어요')}).catch(()=>toast('백업 파일이 아니에요'))}
+
+
+/* ---------- 📅 업무 달력 (오늘 꼭! 할 일의 날짜별 할 일과 같은 데이터) ---------- */
+const HOL={'2026-01-01':'신정','2026-02-16':'설날 연휴','2026-02-17':'설날','2026-02-18':'설날 연휴','2026-03-01':'삼일절','2026-03-02':'대체공휴일','2026-05-05':'어린이날','2026-05-24':'부처님오신날','2026-05-25':'대체공휴일','2026-06-03':'지방선거','2026-06-06':'현충일','2026-08-15':'광복절','2026-08-17':'대체공휴일','2026-09-24':'추석 연휴','2026-09-25':'추석','2026-09-26':'추석 연휴','2026-10-03':'개천절','2026-10-05':'대체공휴일','2026-10-09':'한글날','2026-12-25':'성탄절',
+ '2027-01-01':'신정','2027-02-06':'설날 연휴','2027-02-07':'설날','2027-02-08':'설날 연휴','2027-02-09':'대체공휴일','2027-03-01':'삼일절','2027-05-05':'어린이날','2027-05-13':'부처님오신날','2027-06-06':'현충일','2027-08-15':'광복절','2027-08-16':'대체공휴일','2027-09-14':'추석 연휴','2027-09-15':'추석','2027-09-16':'추석 연휴','2027-10-03':'개천절','2027-10-04':'대체공휴일','2027-10-09':'한글날','2027-10-11':'대체공휴일','2027-12-25':'성탄절','2027-12-27':'대체공휴일'};
+const WIC=[[/회의|협의|회$/,'🗣️'],[/공문|기안|결재|품의/,'📨'],[/출장/,'🚗'],[/연수/,'📚'],[/시험|평가|채점|성적/,'📝'],[/상담|학부모/,'💬'],[/생기부|생활기록부|나이스|세특|누가기록|창체/,'✍️'],[/체험학습|현장학습|소풍/,'🚌'],[/방송|안내/,'📢'],[/예산|정산|구입|구매/,'💰'],[/마감|제출|까지/,'⏰'],[/공개수업|수업/,'🧑‍🏫'],[/학예회|발표회|행사|축제/,'🎉'],[/선거/,'🗳️'],[/소방|훈련|대피/,'🚒'],[/방학|개학|졸업|입학/,'🎒'],[/생일/,'🎂'],[/병원|건강검진/,'🏥']];
+const wic=t=>{for(const[r,e]of WIC)if(r.test(t))return e;return '📌'};
+const ds=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const WD=['일','월','화','수','목','금','토'];
+let calM='',calSel='',calHome=false,calEdit='';
+function calDay(k){return ((TT&&TT.days&&TT.days[k])||[]).filter(x=>calHome||(x.pl||'home')==='work')}
+function calHTML(){
+  if(!ttCode())return todoHTML();
+  if(!TT){if(!ttBusy)ttLoad();return `<div class="card mut">${ttErr?'⚠️ '+H(ttErr):'☁️ 달력 불러오는 중…'}</div>`}
+  const t=today();if(!calSel)calSel=t;if(!calM)calM=calSel.slice(0,7);
+  const [yy,mm]=calM.split('-').map(Number),first=new Date(yy,mm-1,1),start=new Date(yy,mm-1,1-first.getDay());
+  const cells=[];for(let i=0;i<42;i++){const d=new Date(start);d.setDate(start.getDate()+i);cells.push(d)}
+  while(cells.length>35&&cells[cells.length-7].getMonth()!==mm-1)cells.splice(-7);
+  const mon=cells.filter(d=>d.getMonth()===mm-1).flatMap(d=>calDay(ds(d)));
+  let h=`<div class="calh"><button class="gbtn gray" onclick="calGo(-1)">◀</button><b>${yy}년 ${mm}월</b><button class="gbtn gray" onclick="calGo(1)">▶</button>
+   <button class="gbtn" onclick="calSel=today();calM=calSel.slice(0,7);rr()">오늘</button><div class="sp"></div>
+   <span class="mut">이달 🏫 ${mon.filter(x=>!x.done).length}개 남음 · ✅ ${mon.filter(x=>x.done).length}개 끝</span>
+   <button class="gbtn ${calHome?'':'gray'}" onclick="calHome=!calHome;rr()">${calHome?'🏠 집 일도 보는 중':'🏠 집 일도 보기'}</button></div>
+  <div class="calw">${WD.map((w,i)=>`<div class="${i===0?'sun':i===6?'sat':''}">${w}</div>`).join('')}</div><div class="calg">`;
+  for(const d of cells){const k=ds(d),L=calDay(k),hol=HOL[k],dw=d.getDay();
+    h+=`<button class="cd ${d.getMonth()!==mm-1?'oth':''} ${k===t?'tod':''} ${k===calSel?'sel':''} ${hol||dw===0?'sun':dw===6?'sat':''}" onclick="calSel='${k}';${d.getMonth()!==mm-1?`calM='${k.slice(0,7)}';`:''}rr()">
+     <span class="cn">${d.getDate()}</span>${hol?`<span class="hol">${hol}</span>`:''}
+     ${L.slice(0,3).map(x=>`<span class="ce ${x.done?'dn':''} ${(x.pl||'home')==='home'?'hm':''}">${x.ic||'📌'} ${H(x.t)}</span>`).join('')}${L.length>3?`<span class="cm">+${L.length-3}개 더</span>`:''}</button>`}
+  h+=`</div>`;
+  const D=new Date(calSel+'T00:00'),L=((TT.days&&TT.days[calSel])||[]),W=L.filter(x=>(x.pl||'home')==='work'),Hm=L.filter(x=>(x.pl||'home')==='home');
+  h+=`<div class="card calp"><div class="row"><b class="cpd">${D.getMonth()+1}월 ${D.getDate()}일 (${WD[D.getDay()]})</b>${HOL[calSel]?`<span class="chip">${HOL[calSel]}</span>`:''}${calSel===t?'<span class="chip ok">오늘</span>':''}</div>
+   <div class="tadd" style="padding:10px 0 4px"><input class="in" id="ca" placeholder="예) 학년 협의회 3시, 출결 마감" onkeydown="if(event.key==='Enter'&&!event.isComposing)calAdd()"><button class="gbtn" onclick="calAdd()">＋ 넣기</button></div>
+   <details class="crp"><summary>🔁 매주 같은 요일에 넣기</summary><div class="row" style="margin-top:8px"><span>매주 ${WD[D.getDay()]}요일,</span><input class="in" type="date" id="cu" style="width:auto" value="${ds(new Date(D.getFullYear(),D.getMonth()+1,D.getDate()))}"><span>까지</span><button class="gbtn" onclick="calAdd(1)">＋ 매주 넣기</button></div></details>
+   ${W.length?W.map(x=>calItem(x)).join(''):'<div class="mut" style="padding:10px 2px">🏫 이날 학교 업무가 없어요 ☕</div>'}
+   ${Hm.length?`<details class="tdone" ${calHome?'open':''}><summary>🏠 이날 집에서 할 일 ${Hm.length}개</summary>${Hm.map(x=>calItem(x)).join('')}</details>`:''}
+   <p class="mut" style="margin:10px 2px 0">📱 여기 넣은 일은 폰 「오늘 꼭! 할 일」의 그날 🏫 직장 칸에도 그대로 들어가요.</p></div>`;
+  return h}
+function calItem(x){const k=calSel;
+  if(calEdit===x.id)return `<div class="edbox" style="margin:6px 0"><input class="in" id="ce_t" value="${H(x.t)}" onkeydown="if(event.key==='Enter'&&!event.isComposing)calSv('${x.id}')">
+   <div class="row"><span class="mut">날짜</span><input class="in" type="date" id="ce_d" value="${k}" style="width:auto"><div class="sp"></div><button class="gbtn gray" onclick="calEdit='';rr()">취소</button><button class="gbtn" onclick="calSv('${x.id}')">💾 저장</button></div>
+   <div class="row"><button class="danger" style="font-size:14px" onclick="calDel('${x.id}')">🗑️ 지우기</button></div></div>`;
+  return `<div class="ti ${x.done?'done':''}" style="padding:9px 2px"><button class="tck" onclick="calTg('${x.id}')">${x.done?`<span class="stp">${SEMO[x.stamp]||'💮'}</span>`:''}</button>
+   <div class="tt" onclick="calTg('${x.id}')">${x.star?'⭐ ':''}${x.ic?x.ic+' ':''}${H(x.t)}</div><button class="gbtn gray" style="padding:5px 10px" onclick="calEdit='${x.id}';rr();$('#ce_t')?.focus()">✏️ 고치기</button></div>`}
+function calGo(n){const[y,m]=calM.split('-').map(Number),d=new Date(y,m-1+n,1);calM=d.getFullYear()+'-'+pad(d.getMonth()+1);calSel=calM===today().slice(0,7)?today():calM+'-01';rr()}
+function calAdd(rep){const i=$('#ca'),t=(i.value||'').trim();if(!t)return toast('할 일을 먼저 써 주세요');const ic=wic(t),k=calSel;
+  let ks=[k];if(rep){const u=$('#cu').value;if(!u||u<k)return toast('언제까지인지 날짜를 골라 주세요');ks=[];const d=new Date(k+'T00:00');while(ds(d)<=u&&ks.length<60){ks.push(ds(d));d.setDate(d.getDate()+7)}}
+  i.value='';ttMut(d=>{for(const kk of ks){if(!d.days[kk])d.days[kk]=[];d.days[kk].push({id:uid(),t,ic,star:false,pl:'work',done:false})}return ks.length>1?`🔁 ${ks.length}주에 넣었어요`:`${md(k)}에 넣었어요 ✏️`}).then(()=>setTimeout(()=>$('#ca')?.focus(),50))}
+function calFind(d,id){for(const k in d.days){const x=(d.days[k]||[]).find(y=>y.id===id);if(x)return[k,x]}return[]}
+function calTg(id){ttMut(d=>{const[k,x]=calFind(d,id);if(!x)return;x.done=!x.done;x.doneAt=x.done?Date.now():0;if(x.done){x.stamp=TSTAMP[Math.floor(Math.random()*TSTAMP.length)];return '잘했어요! 💮'}delete x.stamp;return ''})}
+function calSv(id){const t=$('#ce_t').value.trim(),nd=$('#ce_d').value;calEdit='';ttMut(d=>{const[k,x]=calFind(d,id);if(!x)return;if(t){x.t=t;x.ic=wic(t)}
+  if(nd&&nd!==k){d.days[k]=d.days[k].filter(y=>y.id!==id);if(!d.days[nd])d.days[nd]=[];d.days[nd].push(x);calSel=nd;calM=nd.slice(0,7);return `${md(nd)}로 옮겼어요 📦`}return '고쳤어요'})}
+function calDel(id){if(!confirm('이 일을 지울까요?'))return;calEdit='';ttMut(d=>{const[k]=calFind(d,id);if(k)d.days[k]=d.days[k].filter(y=>y.id!==id);return '지웠어요'})}
+setInterval(()=>{if(mod==='cal'&&!document.hidden&&!calEdit&&document.activeElement?.id!=='ca')ttLoad()},20000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&mod==='cal')ttLoad()});
+
+/* ---------- 🛒 학급 살 물건 (changche/{코드}b 에 따로 저장) ---------- */
+const BCAT=[['class','📚','수업 재료'],['room','🧺','교실 꾸미기·정리'],['gift','🎁','칭찬·보상'],['play','🎲','놀이·체육'],['office','🖇️','문구·사무'],['snack','🍪','간식·행사'],['etc','🛍️','기타']];
+const BIC=[[/색종이|도화지|물감|크레파스|색연필|사인펜|매직|점토|클레이|풀|가위|테이프/,'🎨'],[/보드게임|게임|카드/,'🎲'],[/공|줄넘기|훌라후프|체육/,'⚽'],[/스티커|도장|칭찬|상장/,'⭐'],[/사탕|젤리|과자|간식|초콜릿|음료/,'🍬'],[/바구니|정리함|수납|파일|서랍/,'🧺'],[/책|도서|그림책/,'📚'],[/화분|식물|씨앗/,'🪴'],[/시계|타이머/,'⏰'],[/종이|A4|복사지/,'📄'],[/펜|연필|지우개|볼펜/,'✏️'],[/자석|화이트보드|보드마카/,'🧲'],[/휴지|물티슈|세정|소독|손소독/,'🧻'],[/건전지|충전|케이블|마이크|스피커/,'🔌'],[/쿠션|방석|매트/,'🛋️'],[/장식|가랜드|풍선|꾸미/,'🎈'],[/상자|박스|봉투/,'📦']];
+const BCG=[['snack',/사탕|젤리|과자|간식|초콜릿|음료|파티|케이크/],['gift',/스티커|도장|칭찬|상장|선물|쿠폰|상품/],['play',/보드게임|게임|공$|공 |줄넘기|훌라후프|카드|블록|퍼즐|체육|놀이/],['office',/펜|연필|지우개|마카|종이|A4|자석|파일|건전지|포스트잇|스테이플러|클립|라벨/],['class',/색종이|도화지|물감|크레파스|색연필|점토|클레이|풀|가위|테이프|책|학습지|교구|실험/],['room',/바구니|정리함|수납|화분|식물|쿠션|방석|장식|가랜드|매트|시계|커튼|청소|휴지|물티슈/]];
+const bcg=t=>{for(const[k,r]of BCG)if(r.test(t))return k;return 'etc'};
+const bic=(t,c)=>{for(const[r,e]of BIC)if(r.test(t))return e;return (BCAT.find(x=>x[0]===c)||BCAT[6])[1]};
+const won=n=>(Math.round(n)||0).toLocaleString('ko-KR')+'원';
+let BD=null,bErr='',bBusy=false,bCat='all',bEdit='',bOpen=false;
+const BKEY=()=>DB+S.code+'b.json';
+async function bLoad(){if(!S.code||bBusy)return;bBusy=true;try{const r=await fetch(BKEY()+'?x='+Date.now());if(!r.ok)throw 0;const j=await r.json();BD=j&&j.d?JSON.parse(j.d):{items:[],budget:{}};BD._at=j?j.at:0;bErr='';try{localStorage.setItem(KEY+'_buy',JSON.stringify(BD))}catch(e){}}
+  catch(e){bErr='인터넷 연결을 확인해 주세요.';if(!BD)try{BD=JSON.parse(localStorage.getItem(KEY+'_buy'))}catch(e){}}finally{bBusy=false}
+  if(mod==='buy'&&!$('#ov').classList.contains('on')&&!['INPUT','TEXTAREA','SELECT'].includes(document.activeElement?.tagName))rr()}
+async function bMut(fn){try{const r=await fetch(BKEY()+'?x='+Date.now());const j=await r.json();const d=j&&j.d?JSON.parse(j.d):{items:[],budget:{}};if(!d.items)d.items=[];if(!d.budget)d.budget={};
+  const msg=fn(d);const at=Math.max(Date.now(),((j&&j.at)||0)+1);const w=await fetch(BKEY(),{method:'PUT',body:JSON.stringify({at,d:JSON.stringify(d)})});if(!w.ok)throw 0;BD=d;BD._at=at;try{localStorage.setItem(KEY+'_buy',JSON.stringify(BD))}catch(e){}rr();if(msg)toast(msg)}catch(e){toast('⚠️ 저장 실패 · 인터넷 확인')}}
+const bYear=()=>S.cur||String(new Date().getMonth()<2?new Date().getFullYear()-1:new Date().getFullYear());
+const bSum=L=>L.reduce((s,x)=>s+(+x.price||0)*(+x.qty||1),0);
+function buyHTML(){
+  if(!BD){if(!bBusy)bLoad();return `<div class="card mut">${bErr?'⚠️ '+H(bErr):'☁️ 불러오는 중…'}</div>`}
+  const all=BD.items||[],want=all.filter(x=>!x.got),got=all.filter(x=>x.got),yr=bYear(),gotY=got.filter(x=>(x.gy||yr)===yr);
+  const bud=+((BD.budget||{})[yr])||0,spent=bSum(gotY),wantS=bSum(want.filter(x=>bCat==='all'||x.cat===bCat)),left=bud-spent;
+  const F=L=>L.filter(x=>bCat==='all'||x.cat===bCat);
+  let h=`<div class="hello">🛒 우리 반에 있으면 좋을 물건 <span class="mut" style="font-family:Pretendard">생각날 때마다 적어 두고, 예산 쓸 때 한 번에 사요</span></div>
+  <div class="bsum"><div>🛍️ 사고 싶은 것<b>${want.length}개</b><small>${won(bSum(want))}</small></div><div>✅ 산 것 (${yr})<b>${gotY.length}개</b><small>${won(spent)}</small></div>
+   <div class="bbud" onclick="bBud()">💰 학급 예산 (${yr})<b>${bud?won(bud):'눌러서 넣기'}</b>${bud?`<small class="${left<0?'danger':''}">남은 돈 ${won(left)}</small><span class="bar"><i style="width:${Math.min(100,spent/bud*100)}%"></i></span>`:''}</div></div>
+  <div class="card"><div class="row"><input class="in" id="bn" style="flex:2;min-width:160px" placeholder="예) 보드마카 12색, 칭찬 스티커" onkeydown="if(event.key==='Enter'&&!event.isComposing)bAdd()">
+   <input class="in" id="bp" style="flex:1;min-width:90px" inputmode="numeric" placeholder="가격(원)" onkeydown="if(event.key==='Enter'&&!event.isComposing)bAdd()">
+   <input class="in" id="bq" style="width:70px" inputmode="numeric" placeholder="개수" onkeydown="if(event.key==='Enter'&&!event.isComposing)bAdd()"><button class="gbtn" onclick="bAdd()">＋ 담기</button></div>
+   <details ${bOpen?'open':''} ontoggle="bOpen=this.open" style="margin-top:8px"><summary class="mut" style="cursor:pointer">🔗 쇼핑 링크·분류·메모도 같이 적기</summary>
+   <input class="in" id="bl" style="margin-top:8px" placeholder="쇼핑 링크 붙여 넣기 (쿠팡·다이소몰 등)">
+   <div class="flt" id="bc" style="margin:8px 0">${BCAT.map(([k,e,n])=>`<button data-k="${k}" class="${(bCat!=='all'?bCat:'')===k?'on':''}" onclick="this.parentNode.querySelectorAll('button').forEach(b=>b.classList.remove('on'));this.classList.add('on')">${e} ${n}</button>`).join('')}</div>
+   <input class="in" id="bm" placeholder="메모 (예: 다음 학기 미술 수업용, 색 많은 걸로)"></details></div>
+  <div class="flt">${[['all','전체'],...BCAT.map(([k,e,n])=>[k,e+' '+n])].map(([k,n])=>{const c=k==='all'?want.length:want.filter(x=>x.cat===k).length;return (k==='all'||c)?`<button class="${bCat===k?'on':''}" onclick="bCat='${k}';rr()">${n} ${c}</button>`:''}).join('')}</div>`;
+  const W=F(want).sort((a,b)=>(b.star?1:0)-(a.star?1:0)||(b.at||0)-(a.at||0));
+  h+=W.length?`<div class="bl">${W.map(bItem).join('')}</div>`:`<div class="card mut">${want.length?'이 분류엔 살 물건이 없어요':'아직 적은 물건이 없어요. 위에 이름만 써도 담겨요 ✏️'}</div>`;
+  if(W.length)h+=`<div class="row" style="margin:6px 2px 4px"><span class="mut">보이는 것 합계 <b style="color:var(--ink)">${won(wantS)}</b>${bud?` · 다 사면 남는 돈 <b class="${left-wantS<0?'danger':''}">${won(left-wantS)}</b>`:''}</span><div class="sp"></div><button class="gbtn gray" onclick="bCopy()">📋 목록 복사</button><button class="gbtn gray" onclick="bCSV()">💾 엑셀(CSV)</button></div>`;
+  const G=F(got).sort((a,b)=>(b.gotAt||0)-(a.gotAt||0));
+  if(G.length)h+=`<details class="tdone card" style="padding:0;margin-top:12px"><summary>✅ 산 것 ${G.length}개 · ${won(bSum(G))}</summary><div style="padding:0 10px 10px">${G.map(bItem).join('')}</div></details>`;
+  return h}
+function bItem(x){const c=BCAT.find(b=>b[0]===x.cat)||BCAT[6],q=+x.qty||1,p=+x.price||0;
+  if(bEdit===x.id)return `<div class="bi edbox"><label class="f" style="margin-top:0">물건 이름</label><input class="in" id="be_t" value="${H(x.t)}">
+   <div class="row" style="margin-top:8px"><label class="mut">가격</label><input class="in" id="be_p" style="flex:1" inputmode="numeric" value="${p||''}"><label class="mut">개수</label><input class="in" id="be_q" style="width:70px" inputmode="numeric" value="${q}"></div>
+   <label class="f">분류</label><div class="flt" id="be_c" style="margin:0">${BCAT.map(([k,e,n])=>`<button data-k="${k}" class="${x.cat===k?'on':''}" onclick="this.parentNode.querySelectorAll('button').forEach(b=>b.classList.remove('on'));this.classList.add('on')">${e} ${n}</button>`).join('')}</div>
+   <label class="f">쇼핑 링크</label><input class="in" id="be_l" value="${H(x.link||'')}" placeholder="https://…">
+   <label class="f">메모</label><input class="in" id="be_m" value="${H(x.memo||'')}">
+   <div class="row" style="margin-top:10px"><button class="danger" style="font-size:14px" onclick="bDel('${x.id}')">🗑️ 지우기</button><div class="sp"></div><button class="gbtn gray" onclick="bEdit='';rr()">취소</button><button class="gbtn" onclick="bSv('${x.id}')">💾 저장</button></div></div>`;
+  return `<div class="bi ${x.got?'got':''}"><button class="bck" onclick="bTg('${x.id}')">${x.got?'✅':'🛒'}<small>${x.got?'샀어요':'샀으면 톡'}</small></button><span class="bie">${x.ic||c[1]}</span>
+   <div class="bt"><b>${H(x.t)}</b> <button class="bstar ${x.star?'on':''}" onclick="bStar('${x.id}')" title="꼭 사기">${x.star?'⭐':'☆'}</button>
+    <div class="bmeta"><span class="bcat">${c[1]} ${c[2]}</span>${p?`<span>${won(p)}${q>1?` × ${q}개 = <b>${won(p*q)}</b>`:''}</span>`:(q>1?`<span>${q}개</span>`:'<span class="mut">가격 미정</span>')}${x.got?`<span class="mut">🗓️ ${md(ds(new Date(x.gotAt||Date.now())))} 삼</span>`:''}</div>
+    ${x.memo?`<div class="bmemo">📝 ${H(x.memo)}</div>`:''}</div>
+   <div class="bact">${x.link?`<a class="gbtn" href="${H(/^https?:/i.test(x.link)?x.link:'https://'+x.link)}" target="_blank" rel="noopener">🔗 보러 가기</a>`:''}<button class="gbtn gray" onclick="bEdit='${x.id}';rr()">✏️ 고치기</button></div></div>`}
+const num=v=>+(String(v||'').replace(/[^\d]/g,''))||0;
+function bAdd(){const t=($('#bn').value||'').trim();if(!t)return toast('물건 이름을 써 주세요');const cat=document.querySelector('#bc button.on')?.dataset.k||(bCat!=='all'?bCat:bcg(t));
+  const it={id:uid(),t,ic:bic(t,cat),cat,price:num($('#bp').value),qty:num($('#bq').value)||1,link:($('#bl')?.value||'').trim(),memo:($('#bm')?.value||'').trim(),star:false,got:false,at:Date.now()};
+  bMut(d=>{d.items.push(it);return `🛒 「${t}」 담았어요`}).then(()=>{$('#bn')?.focus()})}
+function bTg(id){bMut(d=>{const x=d.items.find(y=>y.id===id);if(!x)return;x.got=!x.got;x.gotAt=x.got?Date.now():0;x.gy=x.got?bYear():'';return x.got?'✅ 샀어요! 산 것으로 옮겼어요':'🛒 다시 살 것으로 돌렸어요'})}
+function bStar(id){bMut(d=>{const x=d.items.find(y=>y.id===id);if(x)x.star=!x.star;return x&&x.star?'⭐ 꼭 살 것! 맨 위로 올렸어요':''})}
+function bSv(id){const v={t:$('#be_t').value.trim(),price:num($('#be_p').value),qty:num($('#be_q').value)||1,cat:document.querySelector('#be_c button.on')?.dataset.k||'etc',link:$('#be_l').value.trim(),memo:$('#be_m').value.trim()};bEdit='';
+  bMut(d=>{const x=d.items.find(y=>y.id===id);if(!x)return;if(!v.t)v.t=x.t;Object.assign(x,v);x.ic=bic(x.t,x.cat);return '고쳤어요 ✏️'})}
+function bDel(id){if(!confirm('이 물건을 지울까요?'))return;bEdit='';bMut(d=>{d.items=d.items.filter(y=>y.id!==id);return '지웠어요'})}
+function bBud(){const yr=bYear(),cur=+((BD.budget||{})[yr])||0;const v=prompt(`${yr}학년도 학급 예산(원)을 숫자로 써 주세요`,cur||'');if(v==null)return;bMut(d=>{d.budget[yr]=num(v);return '💰 예산을 넣었어요'})}
+function bRows(){return (BD.items||[]).filter(x=>!x.got&&(bCat==='all'||x.cat===bCat)).sort((a,b)=>(b.star?1:0)-(a.star?1:0))}
+async function bCopy(){const L=bRows(),t=L.map((x,i)=>`${i+1}. ${x.t} | ${+x.qty||1}개 | ${x.price?won(x.price):'가격 미정'}${x.price&&(+x.qty||1)>1?` (합 ${won(x.price*(+x.qty||1))})`:''}${x.link?' | '+x.link:''}${x.memo?' | '+x.memo:''}`).join('\n')+`\n합계 ${won(bSum(L))}`;
+  try{await navigator.clipboard.writeText(t)}catch(e){const a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();document.execCommand('copy');a.remove()}toast('📋 목록을 복사했어요')}
+function bCSV(){const q=s=>'"'+String(s??'').replace(/"/g,'""')+'"',L=bRows();const rows=[['번호','물건','분류','단가','개수','금액','링크','메모'],...L.map((x,i)=>[i+1,x.t,(BCAT.find(b=>b[0]===x.cat)||BCAT[6])[2],x.price||'',+x.qty||1,(x.price||0)*(+x.qty||1)||'',x.link||'',x.memo||''])];
+  const b=new Blob(['﻿'+rows.map(r=>r.map(q).join(',')).join('\n')],{type:'text/csv'}),u=URL.createObjectURL(b),l=document.createElement('a');l.href=u;l.download=`학급_살물건_${today()}.csv`;l.click();setTimeout(()=>URL.revokeObjectURL(u),2000)}
+setInterval(()=>{if(mod==='buy'&&!document.hidden)bLoad()},25000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&mod==='buy')bLoad()});
 
 /* ---------- 자동 업데이트 ---------- */
 let verBusy=false;
