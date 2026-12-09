@@ -117,6 +117,7 @@ textarea.in{min-height:84px;line-height:1.5;resize:vertical}
 .opt.on{border-color:var(--grn);background:#eefaf3;box-shadow:0 2px 0 #bfe6cf}
 .opt.on.auto{border-style:dashed;box-shadow:none}
 .opt.skip{background:#faf7f3}.opt.skip.on{border-color:#b9aea3;background:#efe9e2;box-shadow:none;color:#7a6e63}
+.tagd{display:block;font-style:normal;font-size:12px;color:#d0623f;margin-top:2px}
 .nopk{padding:10px 12px;border:1.5px dashed #d9cfc4;border-radius:12px;color:#a89a8c;font-size:.92em;background:#fffdf9}
 .opt.used{background:#f4efff;border-color:#d9c8fb;color:#6b5a8e}
 .tagx,.tagu{display:block;font-style:normal;font-size:12px;font-weight:700;margin-top:3px}.tagx{color:var(--grn)}.tagu{color:#8a63d2}
@@ -146,7 +147,7 @@ textarea.in{min-height:84px;line-height:1.5;resize:vertical}
 <div class="ov" id="ov" onclick="if(event.target===this)closeOv()"><div class="sheet" id="sheet"></div></div>
 <div class="toast" id="toast"></div>
 <script>
-const APPVER='20261209j';
+const APPVER='20261209k';
 const KEY='class_year_v1', NKEY='class_year_names_v1';
 const AREAS=['자율','동아리','진로'];
 const $=s=>document.querySelector(s);
@@ -279,8 +280,8 @@ function stuHTML(){const nm=names();if(fStu==='all'||!+fStu)fStu=String(curStu);
     for(const a of L){const S0=sensOf(a),st=stat(a,no),pi=pickIdx(a,no);
       h+=`<div class="pk ${st==='a'?'absd':''}"><div class="pkh"><span class="em">${emo(a)}</span><b>${md(a.date)}</b> ${H(a.name||'')}${st==='l'?' <span class="chip lt">🕐 조퇴·지각</span>':''}</div>`;
       if(st==='a')h+=`<div class="absmsg">😷 결석한 날이라 이 활동 문장은 기록에서 빠져요</div>`;
-      else{const sk=skipd(a,no),op=openPk.has(a.id)||pi<0&&!sk&&S0.length===1,ex=pi>=0,opt=i=>{const used=nm.map((_,j)=>j+1).filter(k=>k!==no&&stat(a,k)!=='a'&&a.pick&&a.pick[k]===i),me=i===pi;
-          return `<button class="opt ${me?(ex?'on':'on auto'):''} ${!me&&used.length?'used':''}" onclick="pickS('${a.id}',${no},${i})"><span class="ok">${me?'✅':used.length?'💜':'⚪'}</span><span class="ot">${H(S0[i])}${me?'<em class="tagx">한 번 더 누르면 빼요</em>':''}${used.length?`<em class="tagu">💜 ${used.slice(0,6).map(k=>k+'번').join('·')}${used.length>6?' 외 '+(used.length-6)+'명':''} 사용</em>`:''}</span></button>`};
+      else{const sk=skipd(a,no),op=openPk.has(a.id)||pi<0&&!sk&&S0.length===1,ex=pi>=0,opt=i=>{const dup=A.some(b=>b!==a&&stat(b,no)!=='a'&&pickIdx(b,no)>=0&&senFor(b,no)===S0[i]),used=nm.map((_,j)=>j+1).filter(k=>k!==no&&stat(a,k)!=='a'&&a.pick&&a.pick[k]===i),me=i===pi;
+          return `<button class="opt ${me?(ex?'on':'on auto'):''} ${!me&&used.length?'used':''}" onclick="pickS('${a.id}',${no},${i})"><span class="ok">${me?'✅':used.length?'💜':'⚪'}</span><span class="ot">${H(S0[i])}${me?'<em class="tagx">한 번 더 누르면 빼요</em>':''}${dup&&!me?'<em class="tagd">⚠️ 이 아이 다른 날에 이미 넣은 문장</em>':''}${used.length?`<em class="tagu">💜 ${used.slice(0,6).map(k=>k+'번').join('·')}${used.length>6?' 외 '+(used.length-6)+'명':''} 사용</em>`:''}</span></button>`};
         const skb=`<button class="opt skip ${sk?'on':''}" onclick="pickS('${a.id}',${no},-1)"><span class="ok">${sk?'🚫':'⚪'}</span><span class="ot">이 활동은 넣지 않음${sk?'<em class="tagx">한 번 더 누르면 취소돼요</em>':''}</span></button>`;
         h+=`<div class="opts">${op?S0.map((_,i)=>opt(i)).join('')+skb:pi>=0?opt(pi):sk?skb:'<div class="nopk">⬜ 아직 고르지 않았어요</div>'}</div><button class="more" onclick="togPk('${a.id}')">${op?'▲ 접기':pi<0&&!sk?`✏️ 문장 고르기 <b>${S0.length}개</b>`:`🔄 다시 고르기 <b>${S0.length}개</b>`}</button>`}
       h+=`</div>`}
