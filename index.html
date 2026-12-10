@@ -166,6 +166,28 @@ textarea.in{min-height:84px;line-height:1.5;resize:vertical}
 @media(max-width:760px){.agrid{grid-template-columns:repeat(5,minmax(0,1fr));gap:5px}.ak span{font-size:20px}.ak small{display:none}}
 .arow{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:9px 0;border-top:1px dashed var(--line)}.arng{display:inline-flex;align-items:center;gap:6px;font-size:14px;color:#6b6157;flex-wrap:wrap}.arow .flt button{padding:5px 10px;font-size:13px}
 .atb th,.atb td{padding:6px 5px;font-size:13.5px}.atb th{text-align:center}.atb th.hl{color:var(--red)}.atb td.ac{text-align:center;font-weight:800;cursor:pointer;min-width:24px}.atb.yr td,.atb.yr th{padding:7px 8px}
+.sgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.sk{background:#fff;border:1.5px solid var(--line);border-radius:18px;padding:10px;box-shadow:0 3px 0 #f3e2cf}.sk.top{border-color:var(--yel);background:#fffbea}
+.skh{display:flex;align-items:center;gap:6px}.skh span{font-size:26px}.skh b{font-family:Jua,sans-serif;font-weight:400;font-size:17px}.skh small{font-size:13px;color:var(--sub);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.skc{display:flex;align-items:center;gap:6px;margin-top:8px}.skc button{width:40px;height:40px;border-radius:12px;background:#f2eee9;font-size:22px;font-weight:800}.skc button.p{background:var(--yel2);color:#9a6b00}
+.skc input{flex:1;min-width:0;text-align:center;font-family:Jua,sans-serif;font-size:24px;border:1.5px solid var(--line);border-radius:12px;padding:4px;background:#fffdfa}
+.skbar{height:6px;border-radius:6px;background:#f5efe8;margin-top:8px;overflow:hidden}.skbar i{display:block;height:100%;background:linear-gradient(90deg,#ffd43b,#f5b400)}
+#gx{display:none;position:fixed;inset:0;z-index:60;background:radial-gradient(circle at 50% 30%,#fff6d6,#ffe3c2 60%,#ffd0b0);flex-direction:column;font-family:Jua,sans-serif}#gx.on{display:flex}
+.gxtop{display:flex;align-items:center;gap:14px;padding:14px 22px;font-size:22px;color:#b85a14}.gxtop span{font-size:18px;color:#8a6b50}.gxtop button{font-family:Pretendard;font-size:15px;background:#fff;border-radius:12px;padding:8px 14px}
+.gxm{flex:1;display:flex;align-items:center;justify-content:center;padding:10px}
+.gxc{text-align:center;color:#5a3a1a}.gxc h1{font-weight:400;font-size:clamp(56px,10vw,130px);margin:0;color:#d4560f;text-shadow:0 5px 0 #fff}.gxc h2{font-weight:400;font-size:44px;margin:6px 0 20px}
+.gxr{display:inline-block;background:#e9823a;color:#fff;font-size:30px;padding:8px 26px;border-radius:999px;box-shadow:0 5px 0 #c4621d}
+.gxe{font-size:min(18vw,22vh,220px);line-height:1.1}.gxbr{display:flex;gap:12px;align-items:center}.gxc h1{font-size:min(10vw,15vh,130px)!important}.gxe.pop{animation:gxpop .6s cubic-bezier(.3,1.6,.5,1)}@keyframes gxpop{0%{transform:scale(.2) rotate(-30deg);opacity:0}100%{transform:none;opacity:1}}
+.gxst{font-size:40px;color:#c98a00;margin-top:6px}.gxs{font-family:Pretendard;font-size:22px;color:#7a5a3a}
+.gxt{display:inline-block;background:#fff;border:3px solid #f5b400;color:#c98a00;font-size:32px;padding:6px 24px;border-radius:999px}
+.gxtk{display:flex;flex-wrap:wrap;justify-content:center;gap:14px;max-width:1100px;margin:0 auto 26px}
+.gxk{display:flex;flex-direction:column;align-items:center;background:#fff;border:4px solid #f3d3b4;border-radius:24px;padding:14px 22px;min-width:150px;transition:transform .08s}.gxk span{font-size:64px}.gxk b{font-weight:400;font-size:32px}.gxk em{font-style:normal;font-size:24px;color:#fff;background:#e9823a;border-radius:999px;padding:0 14px;margin-top:4px;min-height:1px}
+.gxk em:empty{display:none}.gxk.hl{transform:scale(1.12);border-color:#e9823a;background:#fff3e0}.gxk.rv{border-color:#2f9e6b;animation:gxpop .5s}
+.gxb{font-family:Jua,sans-serif;font-size:36px;background:#e9823a;color:#fff;border-radius:999px;padding:16px 44px;box-shadow:0 6px 0 #c4621d}.gxb:disabled{opacity:.7}
+.gxbot{padding:12px 22px 22px;display:flex;flex-direction:column;align-items:center;gap:12px}
+.gxn{font-family:Jua,sans-serif;font-size:30px;background:#2f9e6b;color:#fff;border-radius:999px;padding:12px 40px;box-shadow:0 5px 0 #237a52;margin:0 6px}.gxn.gray{background:#fff;color:#8a6b50;box-shadow:0 5px 0 #e8cfb5;font-size:22px}
+.gxq{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;align-items:center;font-size:18px;color:#8a6b50}.gxq i{font-style:normal;background:rgba(255,255,255,.8);border-radius:999px;padding:5px 12px;color:#5a3a1a}.gxq small{margin-left:4px;color:#c98a00}
+.gxc.fin h1{font-size:90px}.gxtop .gxrd{background:#e9823a;color:#fff;border-radius:999px;padding:4px 14px;font-size:18px}
 @media print{.top,.fab,.tabs,.flt,.gbtn{display:none!important}body{background:#fff}.card{break-inside:avoid}}
 </style></head><body>
 <div class="top"><div class="tr">
@@ -179,7 +201,7 @@ textarea.in{min-height:84px;line-height:1.5;resize:vertical}
 <div class="ov" id="ov" onclick="if(event.target===this)closeOv()"><div class="sheet" id="sheet"></div></div>
 <div class="toast" id="toast"></div>
 <script>
-const APPVER='20261210d';
+const APPVER='20261210e';
 const KEY='class_year_v1', NKEY='class_year_names_v1';
 const AREAS=['자율','동아리','진로'];
 const $=s=>document.querySelector(s);
@@ -263,7 +285,7 @@ function stuText(no){const o={자율:[],동아리:[],진로:[]},miss=[];
   return {txt:Object.fromEntries(AREAS.map(k=>[k,o[k].join(' ')])),miss}}
 
 /* ---------- 화면 ---------- */
-const MODS=[['todo','✅ 오늘 할 일'],['cal','📅 업무 달력'],['cc','🍀 창체 출결·누가기록'],['att','🌱 출석부'],['buy','🛒 학급 살 물건'],['apps','🧸 내 앱 모음'],['plus','🎨 수업 자료 · 📝 수행평가 (곧 열려요)']];
+const MODS=[['todo','✅ 오늘 할 일'],['cal','📅 업무 달력'],['cc','🍀 창체 출결·누가기록'],['att','🌱 출석부'],['stk','⭐ 칭찬 스티커'],['buy','🛒 학급 살 물건'],['apps','🧸 내 앱 모음'],['plus','🎨 수업 자료 · 📝 수행평가 (곧 열려요)']];
 const G='https://today119.github.io/';
 const APPS=[
  ['🏫 교실에서',[['⏰','째깍째깍 타이머','교실 전체화면 타이머·떠든 시간 모으기','class-timer/'],['🥁','두구두구 뽑기','한 명·짝·모둠·순서 랜덤 뽑기','random-pick/'],['🍭','모둠 칭찬판','사탕 병 모으기·특급 칭찬','group-praise/'],['✅','오늘의 확인','숙제 안 낸 친구 화면에 띄우기','homework-check/'],['🎲','보드게임 예약소','쉬는 시간 보드게임 공정하게 배정','boardgame-reserve/'],['🎶','리코더 계이름 노래방','MR에 맞춰 계이름이 차오르는 노래방','recorder-karaoke/'],['✨','반짝반짝 나를 발견하는 시간','공개수업 진행 화면','praise-timer/'],['🗣️','우리말 조사 도우미','설문·면담 조사 → 보고서','urimal-research/']]],
@@ -277,6 +299,7 @@ function render(){
   const m=$('#main');
   if(mod==='todo'){$('#fab').style.display='none';m.innerHTML=todoHTML();return}
   if(mod==='cal'){$('#fab').style.display='none';m.innerHTML=calHTML();return}
+  if(mod==='stk'){$('#fab').style.display='none';m.innerHTML=stkHTML();return}
   if(mod==='att'){$('#fab').style.display='none';m.innerHTML=attHTML();return}
   if(mod==='buy'){$('#fab').style.display='none';m.innerHTML=buyHTML();return}
   if(mod==='apps'){$('#fab').style.display='none';m.innerHTML=appsHTML();return}
@@ -670,10 +693,70 @@ function attCSV(){const O=attRange(attYrRange()),q=s=>'"'+String(s??'').replace(
 async function attCpNote(){const O=attRange(attYrRange()),t=names().map((n,i)=>{const s=attNote(O[i+1]||[]);return s?`${i+1}번 ${n}\t${s}`:''}).filter(Boolean).join('\n')||'기록 없음';
   try{await navigator.clipboard.writeText(t)}catch(e){const a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();document.execCommand('copy');a.remove()}toast('📋 복사했어요')}
 
+
+/* ---------- ⭐ 칭찬 스티커 + 🎁 선물 교환식 (Y().stk={번호:개수}, Y().stkLog=[{d,stk}]) ---------- */
+let stkSort='no',GX=null;
+const stkOf=no=>+((Y().stk||{})[no])||0;
+function stkHTML(){if(!Y())return setupHTML();const nm=names(),n=nm.length,tot=nm.reduce((s,_,i)=>s+stkOf(i+1),0);
+  const L=nm.map((_,i)=>i+1);if(stkSort==='cnt')L.sort((a,b)=>stkOf(b)-stkOf(a)||a-b);
+  const absT=attAbsToday();
+  let h=`<div class="hello">⭐ 칭찬 스티커 <span class="mut" style="font-family:Pretendard">모은 만큼 선물 교환식에서 먼저 골라요</span></div>
+  <div class="row" style="margin-bottom:12px"><button class="big" style="width:auto;padding:14px 26px" onclick="gxStart()">🎁 선물 교환식 시작</button>
+   <div class="sum" style="margin:0"><div>⭐ 모두<b>${tot}개</b></div><div>🧒 평균<b>${n?(tot/n).toFixed(1):0}개</b></div></div><div class="sp"></div>
+   <div class="flt" style="margin:0"><button class="${stkSort==='no'?'on':''}" onclick="stkSort='no';rr()">번호순</button><button class="${stkSort==='cnt'?'on':''}" onclick="stkSort='cnt';rr()">많은 순</button></div></div>
+  ${absT.length?`<p class="legend">😷 오늘 출석부 결석: ${absT.map(k=>H(short(k))).join(', ')} → 교환식 순서에서 맨 뒤로 빠져요 (화면에서 다시 넣을 수 있어요)</p>`:''}
+  <div class="sgrid">${L.map((k,r)=>{const c=stkOf(k);return `<div class="sk ${stkSort==='cnt'&&r<3&&c?'top':''}"><div class="skh"><span>${ani(k)}</span><b>${k}</b><small>${H(short(k).replace(/^\d+번\s*/,''))}</small></div>
+    <div class="skc"><button onclick="stkAdd(${k},-1)">−</button><input inputmode="numeric" value="${c}" onfocus="this.select()" onchange="stkSet(${k},this.value)"><button class="p" onclick="stkAdd(${k},1)">＋</button></div>
+    <div class="skbar"><i style="width:${Math.min(100,c/Math.max(1,...L.map(stkOf))*100)}%"></i></div></div>`}).join('')}</div>
+  <div class="row" style="margin-top:16px"><button class="gbtn gray" onclick="stkReset()">🔄 교환식 끝! 모두 0개로 (지금 기록은 남겨 둬요)</button>${(Y().stkLog||[]).length?`<span class="mut">지난 교환식: ${(Y().stkLog||[]).map(l=>md(l.d)).join(', ')}</span>`:''}</div>`;
+  return h}
+function attAbsToday(){const y=Y(),R=(y&&y.att&&y.att[today()])||{};return Object.keys(R).filter(k=>R[k].t==='a').map(Number)}
+function stkSet(no,v){const y=Y();if(!y.stk)y.stk={};const n=Math.max(0,parseInt(String(v).replace(/[^\d]/g,''))||0);if(n)y.stk[no]=n;else delete y.stk[no];save();rr()}
+function stkAdd(no,d){stkSet(no,stkOf(no)+d)}
+function stkReset(){if(!confirm('모든 아이 스티커를 0개로 만들까요? (지금 개수는 기록으로 남아요)'))return;const y=Y();if(!y.stkLog)y.stkLog=[];y.stkLog.push({d:today(),stk:{...(y.stk||{})}});y.stk={};save();rr();toast('🔄 새로 모으기 시작!')}
+/* 교환식 화면 */
+function gxStart(){const nm=names();if(!nm.length)return toast('명단이 없어요');const out=new Set(attAbsToday());
+  const kids=nm.map((_,i)=>i+1);const grp={};for(const k of kids)(grp[stkOf(k)]=grp[stkOf(k)]||[]).push(k);
+  const cs=Object.keys(grp).map(Number).sort((a,b)=>b-a);const list=[];
+  for(const c of cs){const g=grp[c].filter(k=>!out.has(k));if(!g.length)continue;list.push({c,kids:g,done:g.length===1?g.slice():null})}
+  GX={list,gi:0,ki:0,out:[...out],fin:false,round:1};
+  let el=$('#gx');if(!el){el=document.createElement('div');el.id='gx';document.body.appendChild(el)}el.className='on';
+  try{document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen()}catch(e){}gxDraw()}
+function gxCur(){const g=GX.list[GX.gi];return g&&g.done?g.done[GX.ki]:null}
+function gxRank(){let r=1;for(let i=0;i<GX.gi;i++)r+=GX.list[i].kids.length;return r+GX.ki}
+function gxQueue(){const q=[];for(let i=GX.gi;i<GX.list.length;i++){const g=GX.list[i];const ks=g.done||g.kids;ks.forEach((k,j)=>{if(i===GX.gi&&g.done&&j<=GX.ki)return;q.push({k,c:g.c,tie:!g.done})})}return q}
+function gxDraw(){const el=$('#gx'),g=GX.list[GX.gi],total=GX.list.reduce((s,x)=>s+x.kids.length,0);
+  const nmx=k=>H(short(k).replace(/^\d+번\s*/,''))||k+'번';
+  let mid;
+  if(GX.fin||!g)mid=`<div class="gxc fin"><div class="gxe">🎉</div><h1>${GX.round}바퀴 끝!</h1><p class="gxs">${total}명 모두 선물을 하나씩 골랐어요. 다 함께 박수 👏👏</p><button class="gxb" onclick="gxAgain()">🔁 한 바퀴 더! (같은 순서로)</button>${GX.out.length?`<p class="gxs">😷 오늘 못 온 친구: ${GX.out.map(k=>`${ani(k)} ${nmx(k)}`).join(', ')} — 나중에 따로 골라요</p>`:''}</div>`;
+  else if(!g.done)mid=`<div class="gxc tie"><div class="gxt">⭐ ${g.c}개 동점 친구 ${g.kids.length}명!</div><h2>누가 먼저 고를까요?</h2>
+    <div class="gxtk" id="gxtk">${g.kids.map(k=>`<div class="gxk" data-k="${k}"><span>${ani(k)}</span><b>${nmx(k)}</b><em></em></div>`).join('')}</div>
+    <button class="gxb" id="gxdr" onclick="gxDrum()">🥁 두구두구 뽑기!</button></div>`;
+  else{const k=gxCur();mid=`<div class="gxc"><div class="gxr">${gxRank()}번째로 골라요</div><div class="gxe pop">${ani(k)}</div><h1>${nmx(k)}</h1><div class="gxst">⭐ 스티커 ${g.c}개</div><p class="gxs">앞으로 나와서 갖고 싶은 선물을 골라요! 🎁</p></div>`}
+  const q=GX.fin?[]:gxQueue();
+  el.innerHTML=`<div class="gxtop"><b>🎁 칭찬 스티커 선물 교환식</b><span class="gxrd">${GX.round}바퀴째 · 한 사람당 하나씩</span><span>${Math.min(gxRank()-(GX.fin?0:1),total)} / ${total}명 골랐어요</span><div class="sp"></div><button onclick="gxClose()">✕ 닫기</button></div>
+   <div class="gxm">${mid}</div>
+   <div class="gxbot">${!GX.fin&&g&&g.done?`<div class="gxbr"><button class="gxn gray" onclick="gxPrev()">◀ 이전</button><button class="gxn" onclick="gxNext()">다음 친구 ▶</button></div>`:''}
+    ${q.length?`<div class="gxq"><span>다음 차례</span>${q.slice(0,7).map(x=>`<i>${ani(x.k)} ${nmx(x.k)}<small>⭐${x.c}${x.tie?' 🥁':''}</small></i>`).join('')}${q.length>7?`<i>…외 ${q.length-7}명</i>`:''}</div>`:''}</div>`}
+function gxNext(){const g=GX.list[GX.gi];if(!g||!g.done||GX.fin)return;gxBeep(660,.08);if(GX.ki<g.done.length-1)GX.ki++;else{GX.gi++;GX.ki=0;if(GX.gi>=GX.list.length){GX.fin=true;gxFan()}}gxDraw()}
+function gxAgain(){GX.round++;GX.gi=0;GX.ki=0;GX.fin=false;gxBeep(784,.3);gxDraw()}
+function gxPrev(){if(GX.fin){GX.fin=false;GX.gi=GX.list.length-1;const g=GX.list[GX.gi];GX.ki=g.done.length-1;return gxDraw()}if(GX.ki>0)GX.ki--;else if(GX.gi>0){GX.gi--;const g=GX.list[GX.gi];if(!g.done)g.done=g.kids.slice();GX.ki=g.done.length-1}gxDraw()}
+function gxClose(){$('#gx').className='';try{document.fullscreenElement&&document.exitFullscreen()}catch(e){}}
+let gxAC=null;function gxBeep(f,t,type){try{gxAC=gxAC||new (window.AudioContext||window.webkitAudioContext)();const o=gxAC.createOscillator(),g=gxAC.createGain();o.type=type||'triangle';o.frequency.value=f;g.gain.setValueAtTime(.18,gxAC.currentTime);g.gain.exponentialRampToValueAtTime(.001,gxAC.currentTime+t);o.connect(g);g.connect(gxAC.destination);o.start();o.stop(gxAC.currentTime+t)}catch(e){}}
+function gxFan(){[523,659,784,1047].forEach((f,i)=>setTimeout(()=>gxBeep(f,.35),i*140))}
+function gxDrum(){const g=GX.list[GX.gi],b=$('#gxdr');if(!g||g.done||b.disabled)return;b.disabled=true;b.textContent='두구두구두구…';
+  const ord=g.kids.slice();for(let i=ord.length-1;i>0;i--){const j=crypto.getRandomValues(new Uint32Array(1))[0]%(i+1);[ord[i],ord[j]]=[ord[j],ord[i]]}
+  const els=[...document.querySelectorAll('#gxtk .gxk')];let t=0,step=0;
+  const tick=()=>{els.forEach(e=>e.classList.remove('hl'));els[step%els.length].classList.add('hl');gxBeep(220+(step%2)*40,.05,'square');step++;t+=70+step*3;if(t<2600)setTimeout(tick,70+step*3);else reveal()};
+  const reveal=()=>{els.forEach(e=>e.classList.remove('hl'));ord.forEach((k,i)=>setTimeout(()=>{const e=els.find(x=>+x.dataset.k===k);e.querySelector('em').textContent=(i+1)+'번째';e.classList.add('rv');e.style.order=i;gxBeep(523+i*60,.25)},i*450));
+    setTimeout(()=>{g.done=ord;GX.ki=0;b.disabled=false;b.textContent='▶ 순서대로 시작!';b.onclick=()=>gxDraw()},ord.length*450+300)};
+  tick()}
+document.addEventListener('keydown',e=>{if(!GX||$('#gx')?.className!=='on')return;if(e.key==='ArrowRight'||e.key===' '){const g=GX.list[GX.gi];if(g&&g.done&&!GX.fin){e.preventDefault();gxNext()}}else if(e.key==='ArrowLeft')gxPrev();else if(e.key==='Escape')gxClose()});
+
 /* ---------- 자동 업데이트 ---------- */
 let verBusy=false;
 async function checkVer(auto){if(verBusy)return;verBusy=true;try{const r=await fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'});const t=await r.text();const m=t.match(/const APPVER='([^']+)'/);
-  if(m&&m[1]!==APPVER){if(auto&&($('#ov').classList.contains('on')||document.activeElement?.tagName==='INPUT'||document.activeElement?.tagName==='TEXTAREA'))return;location.reload()}}catch(e){}finally{verBusy=false}}
+  if(m&&m[1]!==APPVER){if(auto&&($('#ov').classList.contains('on')||$('#gx')?.className==='on'||document.activeElement?.tagName==='INPUT'||document.activeElement?.tagName==='TEXTAREA'))return;location.reload()}}catch(e){}finally{verBusy=false}}
 setInterval(()=>checkVer(true),300000);
 window.addEventListener('error',e=>toast('⚠️ 오류: '+e.message));
 
