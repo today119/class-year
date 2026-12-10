@@ -179,7 +179,7 @@ textarea.in{min-height:84px;line-height:1.5;resize:vertical}
 <div class="ov" id="ov" onclick="if(event.target===this)closeOv()"><div class="sheet" id="sheet"></div></div>
 <div class="toast" id="toast"></div>
 <script>
-const APPVER='20261210c';
+const APPVER='20261210d';
 const KEY='class_year_v1', NKEY='class_year_names_v1';
 const AREAS=['자율','동아리','진로'];
 const $=s=>document.querySelector(s);
@@ -249,7 +249,10 @@ function initSync(){
 }
 
 /* ---------- 계산 ---------- */
-function stat(a,no){return (a.abs||[]).includes(no)?'a':(a.late||[]).includes(no)?'l':''}
+function attAbs(a){const y=Y(),R=(y&&y.att&&a.date&&y.att[a.date])||{};return Object.keys(R).filter(k=>R[k].t==='a').map(Number)}
+function absOf(a){return [...new Set([...(a.abs||[]),...attAbs(a)])].sort((x,y)=>x-y)}
+const fromAtt=(a,no)=>!(a.abs||[]).includes(no)&&attAbs(a).includes(no);
+function stat(a,no){return absOf(a).includes(no)?'a':(a.late||[]).includes(no)?'l':''}
 function sensOf(a){const L=(a.sens&&a.sens.length?a.sens:[a.sen||'']).map(x=>(x||'').trim()).filter(Boolean);return L}
 function pickIdx(a,no){const L=sensOf(a);if(!L.length)return -1;const p=a.pick&&a.pick[no];return (p!=null&&p<L.length)?p:-1}
 const skipd=(a,no)=>!!(a.pick&&a.pick[no]===-1);
@@ -279,7 +282,7 @@ function render(){
   if(mod==='apps'){$('#fab').style.display='none';m.innerHTML=appsHTML();return}
   if(!Y()){$('#fab').style.display='none';m.innerHTML=setupHTML();return}
   $('#fab').style.display=tab==='act'?'':'none';
-  const A=acts(), absN=A.reduce((s,a)=>s+(a.abs||[]).length,0);
+  const A=acts(), absN=A.reduce((s,a)=>s+absOf(a).length,0);
   let h=`<div class="tabs">${[['act','📋 활동 기록'],['abs','🔴 결석 모아보기'],['stu','👧 아이별 문장'],['ros','🧑‍🤝‍🧑 명단']].map(([k,t])=>`<button class="tab ${tab===k?'on':''}" onclick="tab='${k}';render()">${t}${k==='abs'&&absN?`<span class="b">${absN}</span>`:''}</button>`).join('')}</div>`;
   if(!(N[S.cur]||[]).length)h+=`<div class="card" style="background:#fff3c4;border-color:#f5b400">📋 이 기기에는 아이 이름이 아직 없어요. <button class="gbtn" onclick="editRoster()">명단 붙여 넣기</button> 또는 처음 받은 긴 링크로 한 번 열어 주세요.</div>`;
   if(tab==='act')h+=actHTML(A);else if(tab==='abs')h+=absHTML(A);else if(tab==='stu')h+=stuHTML();else h+=rosHTML();
@@ -306,18 +309,22 @@ function actHTML(A){
   const cnt=Object.fromEntries(AREAS.map(a=>[a,A.filter(x=>x.area===a).length]));
   let h=`<div class="flt">${[['all',`전체 ${A.length}`],...AREAS.map(a=>[a,`${a} ${cnt[a]}`])].map(([k,t])=>`<button class="${fArea===k?'on':''}" onclick="fArea='${k}';render()">${t}</button>`).join('')}</div>`;
   for(const a of A.filter(x=>fArea==='all'||x.area===fArea)){
-    const ab=(a.abs||[]).map(n=>`<span class="chip">결석 ${H(short(n))}</span>`).join('')+(a.late||[]).map(n=>`<span class="chip lt">조퇴·지각 ${H(short(n))}</span>`).join('');
+    const ab=absOf(a).map(n=>`<span class="chip">결석 ${H(short(n))}${fromAtt(a,n)?' 🌱':''}</span>`).join('')+(a.late||[]).map(n=>`<span class="chip lt">조퇴·지각 ${H(short(n))}</span>`).join('');
     h+=`<div class="card" onclick="editAct('${a.id}')" style="cursor:pointer"><div class="row"><span class="em">${emo(a)}</span><span class="dt">${md(a.date)}</span><span class="ar ${a.area}">${{자율:'🍀',동아리:'🎈',진로:'🌟'}[a.area]} ${a.area}</span><span class="nm">${H(a.name||'')}</span></div>
     <div class="sen ${a.sen?'':'empty'}">${a.sen?H(a.sen):'⚠️ 나이스 문장이 비어 있어요'}${sensOf(a).length>1?` <span class="chip ok" style="font-size:12px">💬 후보 ${sensOf(a).length}개</span>`:''}</div>${ab?`<div class="chips">${ab}</div>`:'<div class="chips"><span class="chip ok">🎉 모두 참여</span></div>'}</div>`}
   return h}
-function absHTML(A){const L=A.filter(a=>(a.abs||[]).length||(a.late||[]).length);
-  const kids=new Set(A.flatMap(a=>a.abs||[]));
-  let h=`<div class="sum"><div>😷 결석<b>${A.reduce((s,a)=>s+(a.abs||[]).length,0)}건</b></div><div>🧒 결석한 아이<b>${kids.size}명</b></div><div>📋 활동<b>${A.length}개</b></div></div>`;
+let absA='all';
+function absHTML(A0){const A=A0.filter(a=>absA==='all'||a.area===absA),L=absA==='all'?A.filter(a=>absOf(a).length||(a.late||[]).length):A;
+  const kids=new Set(A.flatMap(absOf));
+  const chipA=(a,n)=>`<span class="chip" ${fromAtt(a,n)?'title="출석부에서 결석"':''}>${ani(n)} ${H(short(n))}${fromAtt(a,n)?' 🌱':''}</span>`;
+  let h=`<div class="flt">${[['all','전체'],...AREAS.map(x=>[x,x])].map(([k,t])=>`<button class="${absA===k?'on':''}" onclick="absA='${k}';render()">${k==='all'?'':{자율:'🍀',동아리:'🎈',진로:'🌟'}[k]+' '}${t} ${(k==='all'?A0:A0.filter(a=>a.area===k)).reduce((s,a)=>s+absOf(a).length,0)}명</button>`).join('')}</div>
+  <div class="sum"><div>😷 결석<b>${A.reduce((s,a)=>s+absOf(a).length,0)}건</b></div><div>🧒 결석한 아이<b>${kids.size}명</b></div><div>📋 활동<b>${A.length}개</b></div></div>
+  <p class="legend">🌱 = 출석부에 결석으로 넣은 날이라 자동으로 결석 처리된 아이예요. ${absA==='all'?'':'줄을 누르면 결석한 아이를 넣고 뺄 수 있어요.'}</p>`;
   if(!L.length)return h+`<div class="card mut">🎉 결석한 아이가 없어요!</div>`;
   h+=`<div class="card" style="padding:0;overflow:auto"><table><tr><th>날짜</th><th>영역</th><th>수업</th><th>결석한 아이</th></tr>`;
-  for(const a of L)h+=`<tr class="has" onclick="editAct('${a.id}')" style="cursor:pointer"><td><b>${md(a.date)}</b></td><td><span class="ar ${a.area}">${a.area}</span></td><td>${emo(a)} ${H(a.name||a.sen.slice(0,20))}</td><td><div class="chips" style="margin:0">${(a.abs||[]).map(n=>`<span class="chip">${ani(n)} ${H(short(n))}</span>`).join('')}${(a.late||[]).map(n=>`<span class="chip lt">조퇴 ${H(short(n))}</span>`).join('')}</div></td></tr>`;
+  for(const a of L){const ab=absOf(a);h+=`<tr class="${ab.length||(a.late||[]).length?'has':''}" onclick="editAct('${a.id}')" style="cursor:pointer"><td><b>${md(a.date)}</b></td><td><span class="ar ${a.area}">${a.area}</span></td><td>${emo(a)} ${H(a.name||(a.sen||'').slice(0,20))}</td><td><div class="chips" style="margin:0">${ab.map(n=>chipA(a,n)).join('')}${(a.late||[]).map(n=>`<span class="chip lt">조퇴 ${H(short(n))}</span>`).join('')}${ab.length||(a.late||[]).length?'':'<span class="chip ok">🎉 모두 참여 · 눌러서 결석 넣기</span>'}</div></td></tr>`}
   h+=`</table></div><h3 style="margin:18px 4px 8px;font-size:17px">아이별로 보기</h3><div class="card" style="padding:0;overflow:auto"><table><tr><th>아이</th><th>빠진 수업 (이날 문장은 기록에서 빠져요)</th></tr>`;
-  for(const no of [...kids].sort((a,b)=>a-b)){const ms=A.filter(a=>(a.abs||[]).includes(no));h+=`<tr><td style="white-space:nowrap"><b>${ani(no)} ${H(sname(no))}</b></td><td>${ms.map(a=>`${emo(a)} <b>${md(a.date)}</b> ${H(a.name||'')}`).join('<br>')}</td></tr>`}
+  for(const no of [...kids].sort((a,b)=>a-b)){const ms=A.filter(a=>absOf(a).includes(no));h+=`<tr><td style="white-space:nowrap"><b>${ani(no)} ${H(sname(no))}</b></td><td>${ms.map(a=>`${emo(a)} <b>${md(a.date)}</b> <span class="ar ${a.area}">${a.area}</span> ${H(a.name||'')}${fromAtt(a,no)?' 🌱':''}`).join('<br>')}</td></tr>`}
   return h+`</table></div>`}
 let curStu=1,pinMin=false;
 function stuHTML(){const nm=names();if(fStu==='all'||!+fStu)fStu=String(curStu);const no=+fStu;curStu=no;const {txt,miss}=stuText(no),A=acts();const UT={};for(const b of A)for(let k=1;k<=nm.length;k++){if(k===no||stat(b,k)==='a')continue;const t=origFor(b,k);if(t)(UT[t]=UT[t]||new Set()).add(k)}
@@ -422,11 +429,11 @@ function drawEd(){const nm=names();
   ${ed.sens.map((t,i)=>`<div class="row" style="margin-bottom:6px;flex-wrap:nowrap"><span class="sn">${i+1}</span><textarea class="in" style="min-height:62px" placeholder="예) 학교폭력 예방교육에 참여하여 친구를 존중하는 말과 행동을 익힘." oninput="ed.sens[${i}]=this.value">${H(t)}</textarea>${ed.sens.length>1?`<button class="tedit" onclick="ed.sens.splice(${i},1);drawEd()">🗑️</button>`:''}</div>`).join('')}
   <button class="gbtn" onclick="ed.sens.push('');drawEd()">＋ 문장 후보 더하기</button>
   <label class="f">출결 — 아이를 누르면 <span style="color:var(--red)">결석</span> → <span style="color:#9a6b00">조퇴·지각</span> → 참여 순서로 바뀌어요</label>
-  <div class="legend">결석: 그날 문장이 그 아이 기록에서 빠져요 · 조퇴·지각: 노란색 표시만, 문장은 들어가요</div>
-  <div class="grid" id="eg">${nm.map((n,i)=>{const no=i+1,s=stat(ed,no);return `<button class="st ${s}" onclick="tg(${no})">${s==='a'?'😷':s==='l'?'🕐':ani(no)} ${no}번${s==='a'?' 결석':s==='l'?' 조퇴':''}<small>${H(n)}</small></button>`}).join('')}</div>
+  <div class="legend">결석: 그날 문장이 그 아이 기록에서 빠져요 · 조퇴·지각: 노란색 표시만, 문장은 들어가요 · 🌱 = 출석부에서 결석(자동)</div>
+  <div class="grid" id="eg">${nm.map((n,i)=>{const no=i+1,s=stat(ed,no);return `<button class="st ${s}" onclick="tg(${no})">${s==='a'?'😷':s==='l'?'🕐':ani(no)} ${no}번${s==='a'?' 결석':s==='l'?' 조퇴':''}${fromAtt(ed,no)?' 🌱':''}<small>${H(n)}</small></button>`}).join('')}</div>
   <div style="height:16px"></div><button class="big" onclick="saveAct()">저장하기</button>
   ${ed._new?'':`<div style="text-align:center;margin-top:14px"><button class="danger" onclick="delAct()">이 활동 지우기</button></div>`}`}
-function tg(no){const s=stat(ed,no);ed.abs=ed.abs.filter(x=>x!==no);ed.late=ed.late.filter(x=>x!==no);
+function tg(no){if(fromAtt(ed,no))return toast('🌱 출석부에 결석으로 넣은 날이에요. 출석부에서 고쳐 주세요');const s=stat(ed,no);ed.abs=ed.abs.filter(x=>x!==no);ed.late=ed.late.filter(x=>x!==no);
   if(s==='')ed.abs.push(no);else if(s==='a')ed.late.push(no);drawEd()}
 function saveAct(){if(!ed.date)return toast('날짜를 넣어 주세요');ed.sens=ed.sens.map(x=>x.trim()).filter(Boolean);ed.sen=ed.sens[0]||'';if(!ed.name&&!ed.sen){if(!ed.sens.length)ed.sens=[''];return toast('활동 이름이나 문장을 넣어 주세요')}
   const y=Y(),a={...ed};delete a._new;a.abs.sort((x,z)=>x-z);a.late.sort((x,z)=>x-z);a.name=a.name.trim();a.sen=a.sen.trim();
@@ -440,7 +447,7 @@ function dlCSV(){const q=s=>'"'+String(s??'').replace(/"/g,'""')+'"';const A=act
   let r=[['번호','이름','결석한 수업',...AREAS.flatMap(a=>[a+' 문장',a+' 글자 수'])].map(q).join(',')];
   names().forEach((n,i)=>{const no=i+1,{txt,miss}=stuText(no);r.push([no,n,miss.map(a=>md(a.date)+' '+(a.name||'')).join(', '),...AREAS.flatMap(a=>[txt[a],txt[a].length])].map(q).join(','))});
   r.push('');r.push(['날짜','영역','활동','문장','결석','조퇴·지각'].map(q).join(','));
-  for(const a of A)r.push([md(a.date),a.area,a.name,a.sen,(a.abs||[]).map(short).join(', '),(a.late||[]).map(short).join(', ')].map(q).join(','));
+  for(const a of A)r.push([md(a.date),a.area,a.name,a.sen,absOf(a).map(short).join(', '),(a.late||[]).map(short).join(', ')].map(q).join(','));
   const b=new Blob(['﻿'+r.join('\r\n')],{type:'text/csv;charset=utf-8'}),u=URL.createObjectURL(b),l=document.createElement('a');l.href=u;l.download=`창체_${S.cur}_${(Y().cls||'').replace(/[^\w가-힣-]/g,'')}.csv`;l.click();setTimeout(()=>URL.revokeObjectURL(u),3000)}
 
 /* ---------- 설정 ---------- */
@@ -614,8 +621,8 @@ function attDay(nm,t){const D=new Date(attD+'T00:00'),R=attOf(attD),cnt=Object.f
       <span class="arng">📆 <input type="date" class="in" id="ar_${k}" min="${attD}" value="${attNextSchool(attD)}" style="width:auto;padding:5px 8px">까지 <button class="gbtn" onclick="attRangeSet(${k})">며칠 같이 넣기</button></span>${(()=>{const r=attRun(+k);return r.n>1?`<span class="chip lt">📆 ${md(r.a)}~${md(r.b)} 연속 ${r.n}일</span><button class="danger" style="font-size:13px" onclick="attRunDel(${k})">이 기간 모두 지우기</button>`:''})()}</div>`}
     h+=`</div>`}
   const A=acts().filter(a=>a.date===attD),ab=L.filter(([,v])=>v.t==='a').map(([k])=>+k),lt=L.filter(([,v])=>v.t!=='a').map(([k])=>+k);
-  for(const a of A){const same=JS([...(a.abs||[])].sort((x,y)=>x-y))===JS(ab)&&JS([...(a.late||[])].sort((x,y)=>x-y))===JS(lt);
-    h+=`<div class="card" style="background:#f3fbf6;border-color:#bfe6cf">🍀 이날 창체 활동 <b>${emo(a)} ${H(a.name||'')}</b> ${same?'<span class="chip ok">✅ 출석부와 같아요</span>':`<span class="mut">· 누가기록 결석 ${(a.abs||[]).length}명</span> <button class="gbtn" onclick="attToAct('${a.id}')">출석부대로 누가기록에 반영하기</button>`}</div>`}
+  for(const a of A){const same=ab.every(n=>absOf(a).includes(n))&&JS([...(a.late||[])].sort((x,y)=>x-y))===JS(lt);
+    h+=`<div class="card" style="background:#f3fbf6;border-color:#bfe6cf">🍀 이날 창체 활동 <b>${emo(a)} ${H(a.name||'')}</b> ${same?'<span class="chip ok">✅ 결석은 자동으로 반영돼요</span>':`<span class="mut">· 누가기록 결석 ${(a.abs||[]).length}명</span> <button class="gbtn" onclick="attToAct('${a.id}')">출석부대로 누가기록에 반영하기</button>`}</div>`}
   return h}
 const isSchool=d=>{const x=new Date(d+'T00:00').getDay();return x!==0&&x!==6&&!HOL[d]};
 function attStep(d,n){const x=new Date(d+'T00:00');do{x.setDate(x.getDate()+n)}while(!isSchool(ds(x)));return ds(x)}
