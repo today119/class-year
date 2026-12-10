@@ -164,7 +164,7 @@ textarea.in{min-height:84px;line-height:1.5;resize:vertical}
 .ak span{font-size:26px}.ak b{font-family:Jua,sans-serif;font-weight:400;font-size:16px}.ak small{font-size:12px;color:var(--sub);max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .ak em{position:absolute;top:-7px;right:-4px;color:#fff;font-style:normal;font-size:12px;font-weight:800;padding:1px 7px;border-radius:9px}.ak.on{box-shadow:none}
 @media(max-width:760px){.agrid{grid-template-columns:repeat(5,minmax(0,1fr));gap:5px}.ak span{font-size:20px}.ak small{display:none}}
-.arow{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:9px 0;border-top:1px dashed var(--line)}.arow .flt button{padding:5px 10px;font-size:13px}
+.arow{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:9px 0;border-top:1px dashed var(--line)}.arng{display:inline-flex;align-items:center;gap:6px;font-size:14px;color:#6b6157;flex-wrap:wrap}.arow .flt button{padding:5px 10px;font-size:13px}
 .atb th,.atb td{padding:6px 5px;font-size:13.5px}.atb th{text-align:center}.atb th.hl{color:var(--red)}.atb td.ac{text-align:center;font-weight:800;cursor:pointer;min-width:24px}.atb.yr td,.atb.yr th{padding:7px 8px}
 @media print{.top,.fab,.tabs,.flt,.gbtn{display:none!important}body{background:#fff}.card{break-inside:avoid}}
 </style></head><body>
@@ -179,7 +179,7 @@ textarea.in{min-height:84px;line-height:1.5;resize:vertical}
 <div class="ov" id="ov" onclick="if(event.target===this)closeOv()"><div class="sheet" id="sheet"></div></div>
 <div class="toast" id="toast"></div>
 <script>
-const APPVER='20261210b';
+const APPVER='20261210c';
 const KEY='class_year_v1', NKEY='class_year_names_v1';
 const AREAS=['자율','동아리','진로'];
 const $=s=>document.querySelector(s);
@@ -604,19 +604,31 @@ function attDay(nm,t){const D=new Date(attD+'T00:00'),R=attOf(attD),cnt=Object.f
    ${attD!==t?`<button class="gbtn" onclick="attD=today();rr()">오늘</button>`:'<span class="chip ok">오늘</span>'}<input type="date" class="in" style="width:auto;padding:6px 8px" value="${attD}" onchange="if(this.value){attD=this.value;rr()}">
    ${hol||dw===0||dw===6?`<span class="chip">${hol||'주말'}</span>`:''}<div class="sp"></div>
    <span class="mut">${AT.map(([k,n])=>cnt[k]?`${n} <b style="color:var(--ink)">${cnt[k]}</b>`:'').filter(Boolean).join(' · ')||'🎉 모두 출석'}</span></div>
-  <p class="legend">아이를 누를 때마다 <b>결석 → 지각 → 조퇴 → 결과 → 출석</b> 순서로 바뀌어요.</p>
+  <p class="legend">아이를 누를 때마다 <b>결석 → 지각 → 조퇴 → 결과 → 출석</b> 순서로 바뀌어요.</p>${(()=>{const pd=attPrevSchool(attD),P=attOf(pd),C=Object.keys(P).filter(k=>P[k].t==='a'&&!R[k]);return C.length?`<div class="card" style="background:#fff6f6;border-color:#f6c3c3;padding:10px 14px">😷 <b>${md(pd)}(${WD[new Date(pd+'T00:00').getDay()]})에 결석한 아이</b> <span class="mut">오늘도 쉬면 눌러요</span><div class="chips">${C.map(k=>`<button class="chip" onclick="attCarry(${k})">${ani(+k)} ${H(short(+k))} · 오늘도 결석 ＋</button>`).join('')}${C.length>1?`<button class="chip lt" onclick="${C.map(k=>`attCarry(${k},1);`).join('')}save();rr()">모두 오늘도 결석</button>`:''}</div></div>`:''})()}
   <div class="agrid">${nm.map((n,i)=>{const k=i+1,v=R[k],a=v&&ATN[v.t];return `<button class="ak ${v?'on':''}" style="${a?`background:${a[3]};border-color:${a[2]};color:${a[2]}`:''}" onclick="attTg(${k})"><span>${ani(k)}</span><b>${k}</b><small>${H(short(k).replace(/^\d+번\s*/,''))}</small>${a?`<em style="background:${a[2]}">${a[1]}</em>`:''}</button>`}).join('')}</div>`;
   const L=Object.entries(R).sort((a,b)=>a[0]-b[0]);
   if(L.length){h+=`<div class="card" style="margin-top:12px"><b style="font-family:Jua,sans-serif;font-weight:400;font-size:19px">✍️ 이날 출결 · 종류와 사유</b>`;
     for(const[k,v]of L){const a=ATN[v.t];h+=`<div class="arow"><span class="av" style="font-size:24px">${ani(+k)}</span><b style="min-width:84px">${H(short(+k))}</b><span class="ar" style="background:${a[3]};color:${a[2]}">${a[1]}</span>
       <div class="flt" style="margin:0">${AK.map(x=>`<button class="${(v.k||'질병')===x?'on':''}" onclick="attSet(${k},'k','${x}')">${x==='인정'?'출석인정':x}</button>`).join('')}</div>
-      <input class="in" style="flex:1;min-width:140px;padding:7px 10px" placeholder="사유 (예: 감기, 가족여행 체험학습)" value="${H(v.m||'')}" onchange="attSet(${k},'m',this.value)"></div>`}
+      <input class="in" style="flex:1;min-width:140px;padding:7px 10px" placeholder="사유 (예: 감기, 가족여행 체험학습)" value="${H(v.m||'')}" onchange="attSet(${k},'m',this.value)">
+      <span class="arng">📆 <input type="date" class="in" id="ar_${k}" min="${attD}" value="${attNextSchool(attD)}" style="width:auto;padding:5px 8px">까지 <button class="gbtn" onclick="attRangeSet(${k})">며칠 같이 넣기</button></span>${(()=>{const r=attRun(+k);return r.n>1?`<span class="chip lt">📆 ${md(r.a)}~${md(r.b)} 연속 ${r.n}일</span><button class="danger" style="font-size:13px" onclick="attRunDel(${k})">이 기간 모두 지우기</button>`:''})()}</div>`}
     h+=`</div>`}
   const A=acts().filter(a=>a.date===attD),ab=L.filter(([,v])=>v.t==='a').map(([k])=>+k),lt=L.filter(([,v])=>v.t!=='a').map(([k])=>+k);
   for(const a of A){const same=JS([...(a.abs||[])].sort((x,y)=>x-y))===JS(ab)&&JS([...(a.late||[])].sort((x,y)=>x-y))===JS(lt);
     h+=`<div class="card" style="background:#f3fbf6;border-color:#bfe6cf">🍀 이날 창체 활동 <b>${emo(a)} ${H(a.name||'')}</b> ${same?'<span class="chip ok">✅ 출석부와 같아요</span>':`<span class="mut">· 누가기록 결석 ${(a.abs||[]).length}명</span> <button class="gbtn" onclick="attToAct('${a.id}')">출석부대로 누가기록에 반영하기</button>`}</div>`}
   return h}
-function attMv(n){const d=new Date(attD+'T00:00');do{d.setDate(d.getDate()+n)}while(d.getDay()===0||d.getDay()===6);attD=ds(d);rr()}
+const isSchool=d=>{const x=new Date(d+'T00:00').getDay();return x!==0&&x!==6&&!HOL[d]};
+function attStep(d,n){const x=new Date(d+'T00:00');do{x.setDate(x.getDate()+n)}while(!isSchool(ds(x)));return ds(x)}
+const attPrevSchool=d=>attStep(d,-1),attNextSchool=d=>attStep(d,1);
+function attCarry(no,quiet){const y=Y(),P=attOf(attPrevSchool(attD)),v=P[no];if(!v)return;if(!y.att)y.att={};const R=y.att[attD]=y.att[attD]||{};R[no]={t:v.t,k:v.k||'질병',...(v.m?{m:v.m}:{})};if(!quiet){save();rr();toast('😷 오늘도 결석으로 넣었어요')}}
+function attRangeSet(no){const end=$('#ar_'+no).value,v=attOf(attD)[no];if(!v||!end||end<=attD)return toast('끝나는 날짜를 오늘 뒤로 골라 주세요');const y=Y();let d=attD,n=0;
+  while(true){d=attNextSchool(d);if(d>end||n>60)break;y.att[d]=y.att[d]||{};y.att[d][no]={t:v.t,k:v.k||'질병',...(v.m?{m:v.m}:{})};n++}
+  save();rr();toast(`📆 ${md(attD)}~${md(end)} 평일 ${n+1}일 모두 ${ATN[v.t][1]}으로 넣었어요`)}
+function attRunDel(no){const r=attRun(no);if(!confirm(`${md(r.a)}~${md(r.b)} ${r.n}일 기록을 모두 지울까요?`))return;const y=Y();for(let d=r.a;d<=r.b;d=attNextSchool(d)){if(y.att[d]){delete y.att[d][no];if(!Object.keys(y.att[d]).length)delete y.att[d]}}save();rr();toast('지웠어요')}
+function attRun(no){const t=(attOf(attD)[no]||{}).t;if(!t)return{n:0};let a=attD,b=attD,n=1;
+  for(let d=attPrevSchool(attD);(attOf(d)[no]||{}).t===t&&n<90;d=attPrevSchool(d)){a=d;n++}
+  for(let d=attNextSchool(attD);(attOf(d)[no]||{}).t===t&&n<90;d=attNextSchool(d)){b=d;n++}return{a,b,n}}
+function attMv(n){attD=attStep(attD,n);rr()}
 function attTg(no){const y=Y();if(!y.att)y.att={};const R=y.att[attD]=y.att[attD]||{},v=R[no],ord=['a','l','e','r'];
   if(!v)R[no]={t:'a',k:'질병'};else{const i=ord.indexOf(v.t);if(i===ord.length-1)delete R[no];else v.t=ord[i+1]}
   if(!Object.keys(R).length)delete y.att[attD];save();rr()}
